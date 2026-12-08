@@ -2,3 +2,4 @@ $ python zlbpolicy.py
 d=0.1 bound=7.058 peg=7.355 zlb-episode M=7.117 (K=36, c_t=7.117, err=5e-13) ratio zlb/bound=1.008 peg/zlb=1.033
 d=0.01 bound=102.5 peg=115.4 zlb-episode M=103.3 (K=76, c_t=103.3, err=5e-13) ratio zlb/bound=1.008 peg/zlb=1.117
 d=0.001 bound=1528 peg=1872 zlb-episode M=1540 (K=116, c_t=1540, err=5e-13) ratio zlb/bound=1.008 peg/zlb=1.215
+d=0.0001 bound=2.283e+04 peg=3.046e+04 zlb-episode M=2.302e+04 (K=156, c_t=2.302e+04, err=5e-13) ratio zlb/bound=1.008 peg/zlb=1.323

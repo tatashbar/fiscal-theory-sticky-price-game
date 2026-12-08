@@ -33,9 +33,8 @@ Notes.
   copy of the program printed a different expression in that column; the computed bills and local exponents
   are unchanged.
 - `zlbpolicy.py`, `longdebt.py` and `ldbound2.py` are slow (about one to three hours each). `longdebt.txt` and
-  `ldbound2.txt` are complete. `zlbpolicy.txt` ends before the last depth (`d = 0.0001`): that case had not
-  finished when the file was saved. Its three finished depths agree with `zlbscan.txt`, which is complete and
-  gives all four.
+  `ldbound2.txt` are complete. `zlbpolicy.txt` is complete as well: its last depth (`d = 0.0001`) finished
+  after version 1.1 was released and was added then. All four depths agree with `zlbscan.txt`.
 - In `longdebt.txt` the episode length is searched in a window around the one-period rule. At `omega = 0.99`
   the printed value is at the edge of that window and is not a minimum (`ldfront_e.txt`, `ldfront_h.txt`: the
   range rises with `K` from the peg's value); the paper gives no entry there.
