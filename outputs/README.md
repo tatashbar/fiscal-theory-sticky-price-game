@@ -32,10 +32,10 @@ Notes.
 - `hikeboom.py`: in this version the printed exponent is the paper's `a(Π') = ln(1/β) / ln(Π̄/Π')`. An earlier
   copy of the program printed a different expression in that column; the computed bills and local exponents
   are unchanged.
-- `zlbpolicy.py`, `longdebt.py` and `ldbound2.py` are slow. Where a file ends before the last case of its
-  command, the run had not finished when this version was made, and the file holds the completed cases. The
-  numbers in the paper that these programs give are also given by `zlbscan.txt`, `ldfront*.txt`, `ldhike*.txt`
-  and `ldbound3.txt`, which are complete.
+- `zlbpolicy.py`, `longdebt.py` and `ldbound2.py` are slow (about one to three hours each). `longdebt.txt` and
+  `ldbound2.txt` are complete. `zlbpolicy.txt` ends before the last depth (`d = 0.0001`): that case had not
+  finished when the file was saved. Its three finished depths agree with `zlbscan.txt`, which is complete and
+  gives all four.
 - In `longdebt.txt` the episode length is searched in a window around the one-period rule. At `omega = 0.99`
   the printed value is at the edge of that window and is not a minimum (`ldfront_e.txt`, `ldfront_h.txt`: the
   range rises with `K` from the peg's value); the paper gives no entry there.

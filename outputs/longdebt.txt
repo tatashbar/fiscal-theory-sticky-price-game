@@ -5,3 +5,5 @@ d=0.01 omega=0.95: b_L=3185 (short-debt b=6000) lower bound M=48.84  episode M=1
 d=0.01 omega=0.99: b_L=1598 (short-debt b=6000) lower bound M=21.86  episode M=133.6 (K=18) ratio=6.109
 d=0.001 omega=0.0: b_L=6e+04 (short-debt b=6e+04) lower bound M=1528  episode M=1540 (K=116) ratio=1.008
 d=0.001 omega=0.9: b_L=4.118e+04 (short-debt b=6e+04) lower bound M=981.8  episode M=1704 (K=117) ratio=1.736
+d=0.001 omega=0.95: b_L=3.185e+04 (short-debt b=6e+04) lower bound M=726.2  episode M=1889 (K=119) ratio=2.601
+d=0.001 omega=0.99: b_L=1.598e+04 (short-debt b=6e+04) lower bound M=323.3  episode M=2364 (K=34) ratio=7.311
