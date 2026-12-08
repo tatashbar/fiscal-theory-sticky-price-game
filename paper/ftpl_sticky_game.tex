@@ -37,7 +37,7 @@
 \title{Selecting the Fiscal Theory in a Sticky-Price Game:\\ Re-Anchoring, Off-Path Booms and the Price of Nominal Debt}
 \author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
 represent the views of the IMF, its Executive Board, or IMF management.}}
-\date{Version v1.0, 8 December 2026}
+\date{Version v1.1, 8 December 2026}
 
 \begin{document}
 \maketitle
@@ -561,13 +561,13 @@ Under (L) with a common labor market, price dispersion does not enter prices, bu
 
 With $v'(N)=\chi N^{\varphi}$, log utility and a common labor market, the nominal wage is $\chi N^{\varphi}/\lambda$ and a reset is $\mu$ times a weighted mean of future wages. The lower bounds of Theorem~\ref{thm:MCB} and Proposition~\ref{prop:LP} use only the Euler equation, the zero bound, the Calvo ceiling and the tax cap, so they hold for any labor cost. What changes is whether the paths above attain them. Dispersion now raises marginal cost: resets stay high after the boom, prices overshoot, and a slump follows. The results in Table~\ref{tab:convex} are numerical; only fully converged solves are reported.
 
-\begin{table}[ht]\centering\small
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{3.8pt}
 \caption{Convex labor cost, numerical ($d=0.01$, log utility)}\label{tab:convex}
-\begin{tabular}{llcccc}\toprule
+\begin{tabular}{llccc}\toprule
 Labor cost & Debt, path & $R$ & Peak boom & Deepest slump\\\midrule
 (L) & one-period, episode $K=76$ & 103.3 & 103.3 & 1\\
 $\varphi=1$ & one-period, peg & 397 & 85.5 & 4.6\\
-$\varphi=1$ & one-period, episode $K=50$ / 65 / 76 & 329 / 322 / 320 & 82.0 & 3.9\\
+$\varphi=1$ & one-period, episode $K=50$ / 65 / 76 & 329 / 322 / 320 & 82.1 / 81.4 / 82.0 & 4.0 / 4.0 / 3.9\\
 (L) & $\omega=0.95$, cut to zero $(0,70)$ & 126 & 126 & 1\\
 (L) & $\omega=0.95$, hike $(22,70)$ & 70.1 & 70.1 & 1\\
 $\varphi=1$ & $\omega=0.95$, cut to zero $(0,70)$ & 402 & 97.9 & 4.1\\
@@ -637,7 +637,10 @@ rests on the companion paper. The following are computed and not proved: the fac
 zero-rate episode and the bound, and its oscillation; every table; the statement that the linear program of
 Proposition~\ref{prop:LP} is solved at $L=1$; the results under convex labor cost; and the utility losses.
 Conjecture~\ref{conj:kappa} is open. All programs were run again on another occasion and reproduce the
-numbers in the text.
+numbers in the text, after the corrections that these runs led to: in version 1.0, five entries of
+Table~\ref{tab:long} and the removal of two; in version 1.1, one row of Table~\ref{tab:convex}, which now gives the
+peak boom and the deepest slump for each of the three episode lengths. Of one slow program that duplicates
+another (\texttt{zlbpolicy.py}), three of four cases had finished when its output was saved.
 
 \textbf{Limits:} The main results are for linear disutility of labor; with convex labor cost only the
 selection theorem is extended, and the off-path bill is numerical, with cases in which the iteration did not

@@ -1,6 +1,6 @@
 # Selecting the Fiscal Theory in a Sticky-Price Game: Re-Anchoring, Off-Path Booms and the Price of Nominal Debt
 
-Tohid Atashbar. Version v1.0, 8 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version v1.1, 8 December 2026. Not yet peer reviewed.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.24960508 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24960509 .
 
@@ -85,6 +85,13 @@ needs a consumption range of about 100 to 1 under log utility.
   computed, not proved. Conjecture 1 is open.
 - The numbers use one quarterly calibration. Which continuation minimizes the utility loss with long debt is
   open.
+
+## Changes in version 1.1
+
+One row of Table 6 (convex labor cost, one-period debt, episodes of length 50, 65 and 76) gave a single peak
+boom and a single deepest slump for the three lengths. It now gives the three values of each, as in
+`outputs/lcscan_c.txt`. The last section of the paper states which corrections the second runs of the programs
+led to. No theorem and no other number changes.
 
 ## How to check
 
