@@ -1,0 +1,6 @@
+$ python lamZ.py
+check non-increasing, strict where unsaturated
+0 nonincreasing: True strict where unsaturated: True
+20 nonincreasing: True strict where unsaturated: True
+68 nonincreasing: True strict where unsaturated: True
+150 nonincreasing: True strict where unsaturated: True

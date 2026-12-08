@@ -1,0 +1,23 @@
+$ python ldfront.py 0.01 0.99 0,3,6,9,12,15,18,21,24,27,30,33,36,39,42,45,48,51,54,57,60 1.0
+  K=0 delta=1.0 R=115.42 max m=115.4 min m=1 err=8e-12
+  K=3 delta=1.0 R=118.79 max m=118.8 min m=1 err=8e-12
+  K=6 delta=1.0 R=122.01 max m=122 min m=1 err=8e-12
+  K=9 delta=1.0 R=125.1 max m=125.1 min m=1 err=8e-12
+  K=12 delta=1.0 R=128.05 max m=128.1 min m=1 err=8e-12
+  K=15 delta=1.0 R=130.88 max m=130.9 min m=1 err=8e-12
+  K=18 delta=1.0 R=133.58 max m=133.6 min m=1 err=9e-12
+  K=21 delta=1.0 R=136.16 max m=136.2 min m=1 err=8e-12
+  K=24 delta=1.0 R=138.62 max m=138.6 min m=1 err=8e-12
+  K=27 delta=1.0 R=140.98 max m=141 min m=1 err=8e-12
+  K=30 delta=1.0 R=143.23 max m=143.2 min m=1 err=9e-12
+  K=33 delta=1.0 R=145.38 max m=145.4 min m=1 err=8e-12
+  K=36 delta=1.0 R=147.44 max m=147.4 min m=1 err=8e-12
+  K=39 delta=1.0 R=149.41 max m=149.4 min m=1 err=8e-12
+  K=42 delta=1.0 R=151.29 max m=151.3 min m=1 err=8e-12
+  K=45 delta=1.0 R=153.11 max m=153.1 min m=1 err=8e-12
+  K=48 delta=1.0 R=154.86 max m=154.9 min m=1 err=8e-12
+  K=51 delta=1.0 R=156.56 max m=156.6 min m=1 err=9e-12
+  K=54 delta=1.0 R=158.21 max m=158.2 min m=1 err=8e-12
+  K=57 delta=1.0 R=159.82 max m=159.8 min m=1 err=8e-12
+  K=60 delta=1.0 R=161.42 max m=161.4 min m=1 err=8e-12
+BEST d=0.01 omega=0.99: R=115.42 K=0 delta=1.0 U=115.4 L=1

@@ -1,0 +1,6 @@
+$ python welfare.py 0.01 0.95 0 0:70 0:90 5:70 11:70 22:70
+d=0.01 om=0.95 phi=0.0 n=0 K=70: loss=5160 R=126.2 maxDelta=49.2 maxN=166.5 at k=0 err=1e-10
+d=0.01 om=0.95 phi=0.0 n=0 K=90: loss=5145 R=128.5 maxDelta=48.8 maxN=166.8 at k=0 err=8e-11
+d=0.01 om=0.95 phi=0.0 n=5 K=70: loss=5386 R=95.77 maxDelta=51.5 maxN=168.5 at k=5 err=8e-11
+d=0.01 om=0.95 phi=0.0 n=11 K=70: loss=6319 R=78.24 maxDelta=61.1 maxN=194.4 at k=11 err=8e-11
+d=0.01 om=0.95 phi=0.0 n=22 K=70: loss=1.06e+04 R=70.08 maxDelta=105 maxN=327.9 at k=22 err=1e-10

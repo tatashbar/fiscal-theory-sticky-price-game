@@ -1,0 +1,5 @@
+$ python ldbound2.py 0.01
+d=0.01 omega=0.0: sharper lower bound R=102.5 (U=102.5, L=1.000)
+d=0.01 omega=0.9: sharper lower bound R=82.19 (U=82.19, L=1.000)
+d=0.01 omega=0.95: sharper lower bound R=69.28 (U=69.28, L=1.000)
+d=0.01 omega=0.99: sharper lower bound R=39.03 (U=39.03, L=1.000)

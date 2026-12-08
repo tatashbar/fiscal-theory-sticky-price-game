@@ -1,0 +1,4 @@
+$ python lcurv.py
+phi=0 check: R 102.99999999999997 err 7.524714185364045e-11 it 64 0.48253345489501953
+phi=0.5: max m 379 min m 1 end 103 err 9.4e-11 it 499 maxD 228 t 3.4s
+phi=1.0: max m 427.2 min m 1 end 103 err 9.6e-11 it 496 maxD 263 t 3.4s

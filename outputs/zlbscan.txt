@@ -1,0 +1,5 @@
+$ python zlbscan.py 0.1 0.01 0.001 0.0001
+d=0.1 bound=7.0575 zlb=7.1166 (K=36, K0=28.9) peg=7.3546 zlb/bound=1.0084 peg/zlb=1.0334
+d=0.01 bound=102.48 zlb=103.33 (K=76, K0=68.5) peg=115.42 zlb/bound=1.0083 peg/zlb=1.1170
+d=0.001 bound=1527.6 zlb=1540.3 (K=116, K0=108.5) peg=1872 zlb/bound=1.0083 peg/zlb=1.2153
+d=0.0001 bound=22833 zlb=23023 (K=156, K0=148.5) peg=30464 zlb/bound=1.0083 peg/zlb=1.3232

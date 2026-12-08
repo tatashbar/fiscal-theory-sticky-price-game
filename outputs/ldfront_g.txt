@@ -1,0 +1,8 @@
+$ python ldfront.py 0.001 0.9 112,113,114,115,116,117 1.0
+  K=112 delta=1.0 R=1705.2 max m=1705 min m=1 err=8e-12
+  K=113 delta=1.0 R=1705 max m=1705 min m=1 err=8e-12
+  K=114 delta=1.0 R=1704.8 max m=1705 min m=1 err=8e-12
+  K=115 delta=1.0 R=1704.6 max m=1705 min m=1 err=8e-12
+  K=116 delta=1.0 R=1704.5 max m=1704 min m=1 err=9e-12
+  K=117 delta=1.0 R=1704.4 max m=1704 min m=1 err=9e-12
+BEST d=0.001 omega=0.9: R=1704.4 K=117 delta=1.0 U=1704 L=1

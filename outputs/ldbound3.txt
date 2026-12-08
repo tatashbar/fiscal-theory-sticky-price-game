@@ -1,0 +1,17 @@
+$ python ldbound3.py 0 0.01 0.001
+omega=0.0 d=0.01: R_LP=102.478
+omega=0.0 d=0.001: R_LP=1527.63
+
+$ python ldbound3.py 0.9 0.01 0.001
+omega=0.9 d=0.01: R_LP=82.1894
+omega=0.9 d=0.001: R_LP=1228.16
+
+$ python ldbound3.py 0.95 0.01 0.001
+omega=0.95 d=0.01: R_LP=69.2829
+omega=0.95 d=0.001: R_LP=1041.41
+
+$ python ldbound3.py 0.99 0.01 0.001 0.0001 0.00001
+omega=0.99 d=0.01: R_LP=39.0266
+omega=0.99 d=0.001: R_LP=625.661
+omega=0.99 d=0.0001: R_LP=9639.8
+omega=0.99 d=1e-05: R_LP=146530

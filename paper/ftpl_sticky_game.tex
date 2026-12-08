@@ -1,0 +1,884 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\renewcommand{\baselinestretch}{1.25}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\tabcolsep}{4.5pt}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Pib}{\bar\Pi}
+\newcommand{\tb}{\bar\tau}
+
+\title{Selecting the Fiscal Theory in a Sticky-Price Game:\\ Re-Anchoring, Off-Path Booms and the Price of Nominal Debt}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 8 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Can a government that is a player, with capped taxes and no default, make the fiscal-theory price level the unique outcome of a sequential game with sticky prices? We study the nonlinear Calvo New Keynesian model under an interest-rate peg and require, as \hyperlink{cite.ack2010}{Atkeson et~al.} (\hyperlink{cite.ack2010}{2010}) do, that an equilibrium continuation exist after every history, including deflations of any depth caused by resetting firms. Three results. First, a re-anchoring strategy, which stops taxing after a departure and, after a deep deflation, re-anchors the nominal path upward, has an equilibrium after every history and a unique equilibrium outcome: the fiscal-theory price level for the government's own on-path surplus. It works exactly when $\beta\Pib\ge1$, where $\Pib=\theta^{-1/(\eta-1)}$ is the fastest pace at which Calvo prices can rise; for $\beta\Pib<1$ no strategy that holds the peg keeps an equilibrium after every history. This gives a positive answer, for Calvo pricing with aggregate deviations, to the open question of whether \hyperlink{cite.bassetto2002}{Bassetto}'s (\hyperlink{cite.bassetto2002}{2002}) game-theoretic foundation translates to the New Keynesian model. Second, the result runs on very large off-path booms, and we price them. After a deflation to a fraction $d$ of the target path, every strategy with capped taxes and a zero lower bound needs a range of marginal utility of order $d^{-(1+a)}$, with $a=\ln(1/\beta)/\ln\Pib$; a zero-rate episode attains this up to a factor of $1.008$ in the computations, while holding the peg pays $d^{-1/(1-a)}$. At standard parameters a 99\% deflation needs a consumption range of about 100 to 1 under log utility; on the zero-rate episode this is a boom of about 103 times normal consumption. Third, with long-term debt the cheapest backstop found in this measure is a sustained rate hike at the pace of the fastest reflation, whose length has a closed form; it comes within one to eight percent of a lower bound in the cases computed, and in the limit of deep deflations the long-debt problem reduces to the one-period problem at an explicit effective debt, which is below the market value at the maturities computed (this reduction is a proof sketch that rests on two computed inputs). By discounted utility, however, the ranking with long debt reverses, because the reflation creates price dispersion and an hours cost of the same order. Measured in marginal utility, the bounds on the bill do not depend on utility curvature, and the computed bill moves by less than 0.03\%.
+
+\medskip
+\noindent\textbf{Keywords:} fiscal theory of the price level; equilibrium selection; sequential games; Calvo pricing; zero lower bound; government debt; debt maturity.
+
+\noindent\textbf{JEL codes:} E31, E52, E63, C73.
+\end{abstract}
+
+\section{Introduction}
+
+The fiscal theory of the price level (\hyperlink{cite.leeper1991}{Leeper}, \hyperlink{cite.leeper1991}{1991}; \hyperlink{cite.sims1994}{Sims}, \hyperlink{cite.sims1994}{1994}; \hyperlink{cite.woodford1994}{Woodford}, \hyperlink{cite.woodford1994}{1994}, \hyperlink{cite.woodford1995}{1995}; \hyperlink{cite.cochrane2023}{Cochrane}, \hyperlink{cite.cochrane2023}{2023}) says that the price level adjusts so that the real value of nominal government debt equals the present value of surpluses. A long-standing objection is that this valuation equation cannot by itself select an equilibrium: either it is a budget constraint that must hold at every price level, or its force rests on an assumption about what the government would do at prices off the equilibrium path (\hyperlink{cite.kp1999}{Kocherlakota and Phelan}, \hyperlink{cite.kp1999}{1999}; \hyperlink{cite.buiter2002}{Buiter}, \hyperlink{cite.buiter2002}{2002}; \hyperlink{cite.niepelt2004}{Niepelt}, \hyperlink{cite.niepelt2004}{2004}). \hyperlink{cite.bassetto2002}{Bassetto} (\hyperlink{cite.bassetto2002}{2002}) answered the objection in an endowment economy with prices formed at trading posts. He showed that strategies more complex than budgetary rules can deliver the fiscal-theory price level as the unique outcome of a sequential game, with the government's flow budget constraint holding after every history. In a recent reappraisal, \hyperlink{cite.alwz2026}{Angeletos et~al.} (\hyperlink{cite.alwz2026}{2026}, footnote~7) note that ``it is an open question whether a translation of Bassetto (2002) to the New Keynesian framework is possible.''
+
+This paper gives that translation for Calvo pricing under an interest-rate peg, and it measures what the translation costs. The setting is the nonlinear Calvo model. The government holds the peg, levies real lump-sum taxes in $[0,\tb]$, pays no transfers and does not default. Following \hyperlink{cite.ack2010}{Atkeson et~al.} (\hyperlink{cite.ack2010}{2010}), firms that reset prices move before the government within a period, and a strategy must leave an equilibrium continuation after every history, including histories in which resetting firms have driven the price level arbitrarily far below its target.
+
+\paragraph{Selection.} Sticky prices change the off-path problem in a basic way. Under flexible prices the price level can jump to value any debt after any history, so existence after every history comes from the market structure. Under Calvo pricing part of the price level is inherited. After a deep deflation the inherited nominal debt is worth more in real terms than capped taxes can back, unless the continuation re-inflates. Two limits follow. If $\beta\Pib<1$, where $\Pib=\theta^{-1/(\eta-1)}$ bounds one-period inflation, no strategy that holds the peg keeps an equilibrium after every history (Theorem~\ref{thm:E}). And if continuations are uniformly bounded, no strategy that holds the peg keeps an equilibrium either, whatever $\beta\Pib$ (Lemma~\ref{lem:X}); with a uniform bound imposed from outside, fiscal policy is irrelevant (Theorem~\ref{thm:H}), which is known in substance.
+
+The main result (Theorem~\ref{thm:select}) is that when $\beta\Pib\ge1$ a simple strategy selects. On the path the government taxes a constant share of the cap. After a departure it stops taxing, and if the price level has fallen so far that capped taxes cannot back the debt along the old nominal path, it re-anchors the nominal path upward. The unique sequential-equilibrium outcome is the fiscal-theory price level for the government's on-path surplus. The off-path response is the opposite of \hyperlink{cite.bassetto2002}{Bassetto}'s: his government taxes more after a lending shortfall, while here the government under-backs after a departure and lets the continuation re-inflate. Over-backing in fact fails with sticky prices, because it admits a deflationary fiscal-theory path that is an equilibrium from the initial node, so the strategy either has a second outcome or fails existence (Proposition~\ref{prop:O}).
+
+\paragraph{The off-path bill.} Selection uses continuations whose size is not uniformly bounded across histories, and Lemma~\ref{lem:X} shows this is unavoidable. The second contribution is a price for them, with an exact exponent. After a deflation to depth $d$ with real debt $b$ (in units of the tax cap), every strategy, including any history-dependent interest-rate strategy that respects the zero lower bound, needs a range of marginal utility $M$ with $b\le S(M)\equiv\sum_k\beta^k\min((\Pib/\beta)^k,M)$, so $M\ge(b/C)^{1+a}$ (Theorem~\ref{thm:MCB}). A zero-rate episode of the right length attains the exponent $1+a$ (Theorem~\ref{thm:F}), and numerically it comes within 0.8\% of the bound at every depth computed. Holding the peg costs more, $d^{-1/(1-a)}$ (Theorem~\ref{thm:M}). A strategy that pairs the fiscal anchor with an off-path zero-rate episode implements the selected path at a cost within a constant factor of the bound at every first departure after a fall in the price level (Propositions~\ref{prop:Z} and~\ref{prop:Zcost}). A strategic central bank can select on its own, but it cannot avoid the bill: it can only move it from consumption dispersion to off-path taxes (Proposition~\ref{prop:CB}).
+
+\paragraph{Rate hikes and long debt.} With one-period debt the game selects the familiar Fisherian response to a permanent rate hike (Proposition~\ref{prop:ZPi}). With long-term debt the cheapest off-path backstop found, in the marginal-utility measure, is a sustained hike at $\beta(1+i)=\Pib$, held for a number of quarters that has a closed form in $\beta$, $\Pib$ and the maturity (Corollary~\ref{cor:LA}). The reason is that, in the limit of deep deflations, the long-debt problem is the one-period problem at an explicit effective debt, below the market value at the maturities computed (Proposition~\ref{prop:LA}, which is a sketch that rests on two computed inputs). By discounted utility, however, the ranking reverses: the hike lengthens the boom and the reflation, and the price dispersion it creates raises hours, so cutting to zero is cheaper in utility (Section~\ref{sec:welfare}).
+
+\paragraph{Scope.} The main results are stated for linear disutility of labor and any concave utility of consumption. Measured in marginal utility, the bounds on the off-path bill do not depend on utility curvature, and the computed bill moves by less than 0.03\%; in consumption it is the bill raised to the power $1/\sigma$ under CRRA utility (Proposition~\ref{prop:Rsigma}). The selection theorem extends to convex labor cost with log utility and a Frisch elasticity of at least one, through a separate result on the nonlinear Calvo block (\hyperlink{cite.companion}{Atashbar}, \hyperlink{cite.companion}{2026}); with convex cost the off-path bill is studied numerically.
+
+\paragraph{What we do not claim.} The result runs on off-path booms of the order of 100 times normal consumption after a 99\% deflation. A reader who rejects such continuations is in the world of Theorem~\ref{thm:H}, where capped fiscal policy selects nothing. The idea that strategies deliver the fiscal theory is \hyperlink{cite.bassetto2002}{Bassetto}'s; the contribution here is the sticky-price version, its boundary $\beta\Pib=1$ for strategies that hold the peg, and the price of the off-path continuations.
+
+\section{Related literature}
+
+\paragraph{The fiscal theory and its critics.} The fiscal theory goes back to \hyperlink{cite.leeper1991}{Leeper} (\hyperlink{cite.leeper1991}{1991}), \hyperlink{cite.sims1994}{Sims} (\hyperlink{cite.sims1994}{1994}) and \hyperlink{cite.woodford1994}{Woodford} (\hyperlink{cite.woodford1994}{1994}, \hyperlink{cite.woodford1995}{1995}); \hyperlink{cite.cochrane2023}{Cochrane} (\hyperlink{cite.cochrane2023}{2023}) gives a book-length treatment, and \hyperlink{cite.cochrane2001}{Cochrane} (\hyperlink{cite.cochrane2001}{2001}) studies long-term debt. Critics argue that the valuation equation is a constraint that a government cannot violate rather than an equilibrium condition that selects (\hyperlink{cite.buiter2002}{Buiter}, \hyperlink{cite.buiter2002}{2002}; \hyperlink{cite.niepelt2004}{Niepelt}, \hyperlink{cite.niepelt2004}{2004}), or that the theory rests on an assumption about how the government would behave at prices off the equilibrium path, which observations on the path cannot test (\hyperlink{cite.kp1999}{Kocherlakota and Phelan}, \hyperlink{cite.kp1999}{1999}). Theorem~\ref{thm:H} restates this critique for a strategic government with capped instruments: if continuations are uniformly bounded, existence after every history alone bounds debt along every candidate path, and fiscal policy rules nothing out. \hyperlink{cite.alwz2026}{Angeletos et~al.} (\hyperlink{cite.alwz2026}{2026}) reach the corresponding conclusion in a New Keynesian model in which households are the only players (their Theorem~4), and they ask whether \hyperlink{cite.bassetto2002}{Bassetto}'s construction translates.
+
+\paragraph{Game-theoretic foundations.} \hyperlink{cite.bassetto2002}{Bassetto} (\hyperlink{cite.bassetto2002}{2002}, \hyperlink{cite.bassetto2005}{2005}) treats the government as committed to a strategy and studies the equilibria of the game that the strategy induces. In \hyperlink{cite.bassetto2002}{Bassetto} (\hyperlink{cite.bassetto2002}{2002}), prices form at Shapley--Shubik trading posts, so every post clears after any profile of bids, and the fiscal theory is delivered by a strategy that raises current taxes after a shortfall in lending. The sophisticated-policy approach of \hyperlink{cite.ck1990}{Chari and Kehoe} (\hyperlink{cite.ck1990}{1990}) and \hyperlink{cite.ack2010}{Atkeson et~al.} (\hyperlink{cite.ack2010}{2010}) studies implementation by strategies that react to private deviations; \hyperlink{cite.ack2010}{Atkeson et~al.} (\hyperlink{cite.ack2010}{2010}) achieve unique implementation in a Calvo economy through reversion to a money regime off the path, with fiscal policy Ricardian by assumption. \hyperlink{cite.nw2025}{Norman and Willems} (\hyperlink{cite.nw2025}{2025}) give cooperative foundations for the fiscal theory in a flexible-price two-period economy. \hyperlink{cite.abadi2026}{Abadi} (\hyperlink{cite.abadi2026}{2026}) studies fiscal rules as nominal anchors when Ricardian equivalence fails. This paper keeps \hyperlink{cite.ack2010}{Atkeson et~al.}'s timing and existence requirement and asks whether the treasury, with capped taxes and the peg, can select.
+
+\paragraph{Determinacy, long debt and rate hikes.} Price-level determinacy under fiscal rules is studied by \hyperlink{cite.sgu2000}{Schmitt-Groh{\'e} and Uribe} (\hyperlink{cite.sgu2000}{2000}); \hyperlink{cite.cochrane2011}{Cochrane} (\hyperlink{cite.cochrane2011}{2011}) questions the selection argument behind Taylor rules. \hyperlink{cite.piergallini2026}{Piergallini} (\hyperlink{cite.piergallini2026}{2026}) shows global determinacy under fiscal dominance in a nonlinear New Keynesian model with costly price adjustment, where the other paths violate households' transversality or no-Ponzi conditions; the government there follows rules and is not a player. That a rate hike with long-term debt first lowers inflation and then raises it is the ``stepping on a rake'' mechanism of \hyperlink{cite.sims2011}{Sims} (\hyperlink{cite.sims2011}{2011}), also in \hyperlink{cite.cochrane2023}{Cochrane} (\hyperlink{cite.cochrane2023}{2023}). The on-path responses in Section~\ref{sec:hikes} illustrate these known results; what is new is that the game selects them with one-period debt, and the off-path counterpart with long debt.
+
+\paragraph{The zero bound and the Calvo block.} Zero-rate episodes as policy commitments are central to \hyperlink{cite.ew2003}{Eggertsson and Woodford} (\hyperlink{cite.ew2003}{2003}) and \hyperlink{cite.werning2011}{Werning} (\hyperlink{cite.werning2011}{2011}). The nonlinear Calvo block with price dispersion is due to \hyperlink{cite.calvo1983}{Calvo} (\hyperlink{cite.calvo1983}{1983}) and \hyperlink{cite.yun1996}{Yun} (\hyperlink{cite.yun1996}{1996}); welfare and trend-inflation analyses include \hyperlink{cite.bw2005}{Benigno and Woodford} (\hyperlink{cite.bw2005}{2005}), \hyperlink{cite.sgu2007}{Schmitt-Groh{\'e} and Uribe} (\hyperlink{cite.sgu2007}{2007}), \hyperlink{cite.dn2010}{Damjanovic and Nolan} (\hyperlink{cite.dn2010}{2010}), \hyperlink{cite.cgw2012}{Coibion et~al.} (\hyperlink{cite.cgw2012}{2012}) and \hyperlink{cite.as2014}{Ascari and Sbordone} (\hyperlink{cite.as2014}{2014}), and textbook treatments are \hyperlink{cite.woodford2003}{Woodford} (\hyperlink{cite.woodford2003}{2003}) and \hyperlink{cite.gali2015}{Gal{\'i}} (\hyperlink{cite.gali2015}{2015}). The companion paper (\hyperlink{cite.companion}{Atashbar}, \hyperlink{cite.companion}{2026}) gives existence and deep-deflation results for that block from arbitrary initial conditions, which the selection theorem uses under convex labor cost. It is available at \url{https://github.com/tatashbar/nonlinear-calvo-invariant-price-range} and is archived at \url{https://doi.org/10.5281/zenodo.24960277}.
+
+\section{The model and the game}\label{sec:model}
+
+\paragraph{Private sector.} Time is discrete, $t=0,1,\dots$. A representative household has preferences $\sum_t\beta^t[u(c_t)-v(N_t)]$ with $u$ increasing, strictly concave and satisfying Inada conditions. Firms $i\in[0,1]$ produce differentiated goods with $y_i=n_i$ and face demand $c_t(p_{i}/P_t)^{-\eta}$, $\eta>1$, where $P_t^{1-\eta}=\int p_{i}^{1-\eta}di$. Each period a firm keeps its price with probability $\theta\in(0,1)$; otherwise it resets. There is no indexation. Labor is hired in a common market at nominal wage $W_t=v'(N_t)/\lambda_t$, where
+\[
+\lambda_t\equiv u'(c_t)/P_t
+\]
+is the marginal utility of a dollar. Labor is $N_t=c_t\Delta_t$, where $\Delta_t=\int(p_i/P_t)^{-\eta}di\ge1$ is price dispersion. Firms meet demand at their posted prices.
+
+\begin{assumption}[(L)]\label{ass:L}
+Labor cost is linear, $v(N)=\chi N$. Normalize $\mu\chi=1$ with $\mu=\eta/(\eta-1)$, and let $c^*$ solve $u'(c^*)=1$.
+\end{assumption}
+
+Assumption (L) holds in every result below unless a result says otherwise. Section~\ref{sec:robust} relaxes it.
+
+\paragraph{Government.} The government is a single committed player (Section~\ref{sec:CB} separates the central bank). Nominal claims $D_t>0$ fall due at $t$; they are one-period bonds until Section~\ref{sec:long}. The government chooses a real lump-sum tax $s_t\in[0,\tb]$ and a nominal rate $i_t\ge0$ on the bonds it issues at $t$. There are no transfers and no default, so
+\begin{equation}\label{eq:flow}
+D_{t+1}=(1+i_t)(D_t-P_ts_t).
+\end{equation}
+On the path the rate is held at the peg $\beta(1+i)=1$ unless stated otherwise.
+
+\paragraph{Timing and histories.} Within period $t$: firms that reset post their prices, which gives $P_t$; households choose consumption and bonds; the government chooses $(s_t,i_t)$. As in \hyperlink{cite.ack2010}{Atkeson et~al.} (\hyperlink{cite.ack2010}{2010}), the government's period-$t$ action may depend on the history up to and including the period-$t$ private actions, and private agents anticipate this. A history may contain any aggregate deviation: resetting firms may post any common price $p>0$, and households may choose any $c>0$. Since resetting firms can post arbitrarily low prices, $P_t$ can be driven arbitrarily close to zero.
+
+\paragraph{Equilibrium.} The government commits to a strategy $\sigma$ mapping histories into actions. Given $\sigma$, a \emph{continuation equilibrium} from a node is a path of private actions such that, with the government's actions given by $\sigma$ along the path:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item households' Euler equation holds, $\lambda_t=\beta(1+i_t)\lambda_{t+1}$;
+\item every resetting firm's price is optimal given the path;
+\item the price index follows $P_t^{1-\eta}=\theta P_{t-1}^{1-\eta}+(1-\theta)p_t^{1-\eta}$, with $p_t$ the reset price;
+\item households' budget, no-Ponzi and transversality conditions hold.
+\end{enumerate}
+Choices made before the node are bygones. A \emph{sequential equilibrium} is a specification of private behavior after every history that is a continuation equilibrium from every node. A strategy \emph{satisfies existence} if a continuation equilibrium exists from every node; nodes are taken after resetting firms have posted and before households choose. The initial node, before the resets of period~0, is also a node: an equilibrium outcome is a continuation equilibrium from it, so every reset on it is optimal. An outcome is \emph{uniquely implemented} by $\sigma$ if $\sigma$ satisfies existence and every sequential equilibrium has that outcome.
+
+\paragraph{Constants.} Throughout, $\Pib\equiv\theta^{-1/(\eta-1)}$ and $a\equiv\ln(1/\beta)/\ln\Pib$. The illustrative calibration is quarterly, $\beta=0.99$, $\theta=0.75$, $\eta=6$, so $\Pib=1.0592$, $\beta\Pib=1.0486$ and $a=0.1747$. Debt is 60 in units of the tax cap $\tb=1$ at the target price level, so the on-path surplus is $0.6\,\tb$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\begin{lemma}[Valuation]\label{lem:val}
+In any continuation equilibrium from a node at $t$,
+\[
+D_t=\sum_{k\ge0}Q_{t,t+k}\,P_{t+k}s_{t+k},\qquad Q_{t,t+k}=\beta^k\lambda_{t+k}/\lambda_t.
+\]
+Under the peg, $Q_{t,t+k}=\beta^k$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal M_s=\beta^s\lambda_sD_s$, households' wealth in utils. By \eqref{eq:flow} and the Euler equation, $\mathcal M_{s+1}=\beta^{s+1}\lambda_{s+1}(1+i_s)(D_s-P_ss_s)=\mathcal M_s-\beta^s\lambda_sP_ss_s$. No-Ponzi gives $\lim\mathcal M_s\ge0$; transversality gives $\lim\mathcal M_s\le0$, because a household with positive limiting wealth gains by consuming slightly more. Summing gives $\lambda_tD_t=\sum_k\beta^k\lambda_{t+k}P_{t+k}s_{t+k}$.
+\end{proof}
+
+Under the peg, consumption drops out of valuation: capped surpluses back a nominal debt only through the path of the price level. This is known in substance; the lemma records it.
+
+\begin{lemma}[Calvo ceiling]\label{lem:ceil}
+$P_{t+1}\le\Pib P_t$, whatever the reset price.
+\end{lemma}
+\begin{proof}
+$P_{t+1}^{1-\eta}=\theta P_t^{1-\eta}+(1-\theta)p_{t+1}^{1-\eta}\ge\theta P_t^{1-\eta}$ and $1-\eta<0$.
+\end{proof}
+
+\begin{lemma}[Euler invariant]\label{lem:N}
+Under the peg, $\lambda$ is constant on any path where the Euler equation holds. In particular, if $\lambda_s=\bar\lambda$ for all $s\ge T+1$, then $\lambda_T=\bar\lambda$.
+\end{lemma}
+
+\begin{lemma}[Resets under (L), any utility]\label{lem:R}
+A firm resetting at $s$ chooses $p_s$ with
+\[
+\frac{1}{p_s}=\frac{\sum_{j\ge0}g_j\lambda_{s+j}}{\sum_{j\ge0}g_j},\qquad g_j=(\beta\theta)^jc_{s+j}P_{s+j}^{\eta}>0.
+\]
+Consequently: (a) $p_s\in[1/\max_{j\ge0}\lambda_{s+j},\,1/\min_{j\ge0}\lambda_{s+j}]$; (b) if $\lambda_{s+j}=\lambda$ for all $j\ge0$, then $p_s=1/\lambda$.
+\end{lemma}
+\begin{proof}
+The firm maximizes $\sum_j(\beta\theta)^j\lambda_{s+j}(p-W_{s+j})c_{s+j}(p/P_{s+j})^{-\eta}$, and under (L) the nominal wage is $W=\chi/\lambda$ whatever $u$ is. The first-order condition is $\sum_j(\beta\theta)^jc_{s+j}P_{s+j}^{\eta}[(1-\eta)\lambda_{s+j}+\eta\chi/p]=0$, which is the stated formula with $\mu\chi=1$.
+\end{proof}
+
+\begin{lemma}[Constant-$\lambda$ continuations]\label{lem:P}
+If $\lambda_s=\lambda$ for all $s\ge t$, then every reset from $t$ on is $1/\lambda$, and $P_s^{1-\eta}=\theta P_{s-1}^{1-\eta}+(1-\theta)\lambda^{\eta-1}$, which converges monotonically to $1/\lambda$ from any $P_{t-1}>0$. Consumption is $c_s=(u')^{-1}(\lambda P_s)\to c^*$. So from any price level there is exactly one private continuation with a given constant $\lambda$, and its period-$t$ price level is strictly decreasing in $\lambda$. Moreover, along it,
+\begin{equation}\label{eq:closed}
+(\lambda P_{t+k})^{1-\eta}=\theta^{k+1}(\lambda P_{t-1})^{1-\eta}+1-\theta^{k+1},
+\end{equation}
+so $\lambda P_{t+k}$ is increasing in $\lambda$ for every $k$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:R}(b) and the price index.
+\end{proof}
+
+Lemma~\ref{lem:P} says that the peg's bounded private equilibria form a one-parameter family indexed by $\lambda$: the familiar indeterminacy of a peg. The last lemma is the device that makes off-path rate paths select.
+
+\begin{lemma}[One-sided paths break resets]\label{lem:S}
+If a path from $T$ has all $\lambda_{T+j}$, $j\ge0$, strictly below $1/p_T$, or all strictly above $1/p_T$, then a firm resetting at $T$ to $p_T$ is not optimizing.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:R}, optimality needs $1/p_T$ to be a weighted mean of the $\lambda_{T+j}$ with positive weights.
+\end{proof}
+
+\section{Two limits}\label{sec:limits}
+
+\begin{theorem}[Very sticky prices]\label{thm:E}
+Let $\beta\Pib<1$ and $D_0>0$. Then no strategy that holds the peg, with taxes in $[0,\tb]$, satisfies existence. This holds for any $u$ and $v$, and also when non-negative transfers are allowed.
+\end{theorem}
+\begin{proof}
+At a node with price level $P$ and claims $D$ due, Lemmas~\ref{lem:val} and~\ref{lem:ceil} give $D\le\tb\sum_k\beta^kP\Pib^k=\tb P/(1-\beta\Pib)$ in any continuation equilibrium; transfers only lower the right side. Take the initial period, where $D_0>0$ is given. Resetting firms can post any $p>0$, and $P_0^{1-\eta}=\theta P_{-1}^{1-\eta}+(1-\theta)p^{1-\eta}\to\infty$ as $p\to0$, so $P_0\to0$. At the nodes with $P_0<(1-\beta\Pib)D_0/\tb$ no continuation equilibrium exists.
+\end{proof}
+
+At $\beta=0.99$ and $\eta=6$, $\beta\Pib<1$ means $\theta>0.951$. Theorem~\ref{thm:E} is a corner: at standard calibrations $\beta\Pib>1$. It is the infinite-horizon Calvo form of the argument that the fiscal theory's off-path budget may not be feasible (\hyperlink{cite.buiter2002}{Buiter}, \hyperlink{cite.buiter2002}{2002}; \hyperlink{cite.niepelt2004}{Niepelt}, \hyperlink{cite.niepelt2004}{2004}).
+
+\begin{lemma}[Bounded continuations are impossible]\label{lem:X}
+Suppose every continuation equilibrium, from every node, has consumption in a fixed interval $[c_{lo},c_{hi}]\subset(0,\infty)$. Then under the peg, whatever the strategy, no continuation equilibrium exists at a node with debt $D_t>0$ due and $P_t<D_t/(\tb(1+\beta\Pib\Phi))$, where $\Phi=[u'(c_{lo})/u'(c_{hi})]/(1-\beta)$. Such nodes exist: in the initial period $D_0>0$ is given and resetting firms can drive $P_0$ to zero.
+\end{lemma}
+\begin{proof}
+Under the peg $\lambda$ is constant on a continuation, so $P_{t+k}/P_t=u'(c_{t+k})/u'(c_t)\le u'(c_{lo})/u'(c_{hi})$, and Lemma~\ref{lem:val} at $t+1$ gives $D_{t+1}/P_{t+1}\le\tb\Phi$. With \eqref{eq:flow} and Lemma~\ref{lem:ceil}, $D_t/P_t\le\tb+\beta\Pib\tb\Phi$ in any continuation equilibrium. A deviation $p_0\to0$ drives $P_0\to0$ with $D_0$ fixed.
+\end{proof}
+
+\begin{theorem}[Irrelevance under bounded continuations]\label{thm:H}
+Restrict attention to continuations with consumption in a fixed interval $[c_{lo},c_{hi}]$. Let $\sigma$ hold the peg with taxes in $[0,\tb]$ and satisfy existence within this restriction. Then every path $Z$ with consumption in $[c_{lo},c_{hi}]$ that satisfies (i)--(iii) is a sequential-equilibrium outcome under $\sigma$.
+\end{theorem}
+\begin{proof}
+Existence at every node on $Z$, with Lemma~\ref{lem:val}, gives $0\le D_t/P_t\le\tb\Phi$ there, with $\Phi$ as in Lemma~\ref{lem:X}. So $\mathcal M_t=\beta^t\lambda D_t=\beta^tu'(c_t)D_t/P_t\to0$ along $Z$, and households' no-Ponzi and transversality conditions hold on $Z$ whatever taxes $\sigma$ sets there. Firms' conditions do not involve fiscal variables. So $Z$ is a continuation equilibrium from the initial node and from every node on it.
+\end{proof}
+
+Theorem~\ref{thm:H} is known in substance (\hyperlink{cite.kp1999}{Kocherlakota and Phelan}, \hyperlink{cite.kp1999}{1999}; \hyperlink{cite.niepelt2004}{Niepelt}, \hyperlink{cite.niepelt2004}{2004}; \hyperlink{cite.alwz2026}{Angeletos et~al.}, \hyperlink{cite.alwz2026}{2026}); the only new point is that existence after every history is what bounds debt, so feasibility along every path need not be assumed. Lemma~\ref{lem:X} shows that its premise is empty once deviations are unrestricted. Any selection result must therefore use continuations that are bounded on each continuation but not uniformly across histories.
+
+\begin{proposition}[Over-backing fails]\label{prop:O}
+Let the initial state be at the target, $P_{-1}=P^*=1/\lambda^*$, and write $b_t=D_t/P_t$. Consider the strategy that taxes $(1-\beta)b_t$ as long as the path has stayed on the target path, and taxes $\tb$ in and after any period in which it has not (a departure). If $(1-\beta)D_0/P^*<\tb$, there is a deflationary path with constant $\lambda'>\lambda^*$, taxes $\tb$ in every period and valuation holding, which is a continuation equilibrium from the initial node. So the strategy does not uniquely implement the target path.
+\end{proposition}
+\begin{proof}
+Along the constant-$\lambda'$ path from $t=0$ (Lemma~\ref{lem:P}), valuation with $s\equiv\tb$ reads $D_0=\tb\sum_t\beta^tP_t(\lambda')$. At $\lambda'=\lambda^*$ the right side is $\tb P^*/(1-\beta)>D_0$; as $\lambda'\to\infty$ it goes to zero. By continuity some $\lambda'>\lambda^*$ solves it. Every period on that path is a departure, so the strategy taxes at $\tb$ throughout, and the path satisfies (i)--(iv) by Lemmas~\ref{lem:P} and~\ref{lem:val}. If the strategy satisfies existence, the path is a second sequential-equilibrium outcome; if it does not, unique implementation fails by definition.
+\end{proof}
+
+In the calibration with log utility, $\lambda'\approx1.68$: the price level falls 25\% at once and drifts to 0.60. So the threat that selects with flexible prices, or with an exogenous floor on inflation, admits a deflationary fiscal-theory path here. The strategy below does the opposite.
+
+\section{Selection}\label{sec:select}
+
+For a node with price level $P_t$ and a constant $\lambda$, let $V_{t+1}(\lambda;P_t)=\sum_k\beta^kP_{t+1+k}(\lambda)$ be the nominal present value of a unit tax stream from $t+1$ along the continuation of Lemma~\ref{lem:P}. Let $\Lambda_t(P_t)$ be the set of $\lambda$ whose constant-$\lambda$ continuation from $P_{t-1}$ has period-$t$ price level $P_t$. Under (L) it has at most one element, by Lemma~\ref{lem:P}.
+
+\begin{definition}[Re-anchoring strategy $\sigma_A$]\label{def:sigmaA}
+The government holds the peg at every node and keeps an anchor $\bar\lambda$, a backing share $\alpha\in(0,1]$, and the anchor's continuation, whose period-$t$ price level is $\hat P_t$. At $t=0$ the anchor is $\lambda^*$ and $\alpha_0=D_0/(\tb V_0(\lambda^*))\le1$.
+\begin{itemize}[leftmargin=*]
+\item Period $t$ is a \emph{departure} if $\lambda_t\ne\bar\lambda_{t-1}$ or $P_t\ne\hat P_t$.
+\item At a non-departure node: keep $(\bar\lambda,\alpha)$ and set $s_t=\alpha\tb$.
+\item At a departure node: set $s_t=0$, so $D_{t+1}=D_t/\beta$. Re-anchor at some $\nu_t$ with $\nu_t\notin\Lambda_t(P_t)$ and $\alpha_t\equiv D_{t+1}/(\tb V_{t+1}(\nu_t;P_t))\le1$, and adopt the constant-$\nu_t$ continuation from $P_t$.
+\end{itemize}
+\end{definition}
+
+Taxes stay in $[0,\tb]$, and no transfers are used. The choice of $\nu_t$ is possible:
+
+\begin{lemma}\label{lem:nu}
+If $\beta\Pib\ge1$, then at every departure node there is $\nu_t$ as required, and every $\nu$ below some $\underline\nu_t>0$ qualifies.
+\end{lemma}
+\begin{proof}
+$P_t<\Pib P_{t-1}$ because reset prices are finite, while by Lemma~\ref{lem:P} the period-$t$ price of the constant-$\nu$ continuation from $P_{t-1}$ tends to $\Pib P_{t-1}$ as $\nu\to0$; so $\Lambda_t(P_t)$ contains no $\nu$ below some $\underline\nu'_t>0$. As $\nu\to0$, the continuation from $P_t$ has resets $1/\nu\to\infty$, so $P_{t+1+k}\to\Pib^{k+1}P_t$ and, by monotone convergence, $V_{t+1}(\nu;P_t)\to P_t\sum_k\beta^k\Pib^{k+1}=\infty$ when $\beta\Pib\ge1$.
+\end{proof}
+
+\begin{theorem}[Selection]\label{thm:select}
+Assume (L), any $u$, and $\beta\Pib\ge1$. Then $\sigma_A$ satisfies existence, and the unique sequential-equilibrium outcome is the constant-$\lambda^*$ path from the initial state. Any $\lambda^*$ with $D_0\le\tb V_0(\lambda^*)$ can be targeted.
+\end{theorem}
+\begin{proof}
+\emph{Existence.} Take any node at $t$, after resets. If $P_t=\hat P_t$, let households choose $\lambda_t=\bar\lambda_{t-1}$; there is no departure, and the anchor's continuation follows. If $P_t\ne\hat P_t$, the node is a departure whatever households do; the government re-anchors at $\nu_t$, which depends only on $(P_{t-1},P_t,D_t)$, and households choose $\lambda_t=\nu_t$. In both cases follow the constant-$\lambda$ continuation from $t$. It satisfies (i)--(iii) from $t$ on (Lemma~\ref{lem:P}; resets at $t$ are bygones). Taxes are $\alpha\tb$ from $t+1$ on, so valuation holds at $t+1$ by the definition of $\alpha$. Along it $D_s=\alpha\tb V_s$, since $\beta D_{s+1}=D_s-\alpha\tb P_s=\alpha\tb(V_s-P_s)=\alpha\tb\beta V_{s+1}$, so no later departure is triggered. Real debt $\alpha\tb V_s/P_s$ is bounded on the continuation because $P_s$ converges monotonically, so households' transversality holds (Lemma~\ref{lem:val}).
+
+\emph{Uniqueness.} Take an equilibrium outcome. The peg holds at every node, so $\lambda_t$ is one constant $\lambda$ on the whole path (Lemma~\ref{lem:N}), and every reset on the path is $1/\lambda$ (Lemma~\ref{lem:R}). Suppose some period is a departure.
+
+\emph{A departure followed by a non-departure fails.} Let $T$ be a departure and $T+1$ not. Then $\lambda_{T+1}$ equals the anchor adopted at $T$, so $\lambda=\nu_T$. The reset at $T$ is then $1/\nu_T$, so $P_T$ is the period-$T$ price of the constant-$\nu_T$ continuation from $P_{T-1}$. So $\nu_T\in\Lambda_T(P_T)$, a contradiction.
+
+\emph{Persistent departures fail.} Otherwise every period from the first departure $T$ on is a departure. Then $s_t=0$ for $t\ge T$ while $D_T>0$, which contradicts Lemma~\ref{lem:val}. ($D_T>0$ because $D_s=\alpha_0\tb V_s>0$ before the first departure.) The two cases are exhaustive.
+
+So an equilibrium path never departs: $\lambda_t=\lambda^*$ and $P_t=\hat P_t$ for all $t$. That path is an equilibrium by the existence step from $t=0$.
+\end{proof}
+
+\begin{corollary}[The selected outcome is the fiscal-theory price level]\label{cor:ftpl}
+On the path, $\sigma_A$ runs the constant surplus $\bar s=\alpha_0\tb$. Along the peg's private equilibria, valuation reads $D_0=\bar s\sum_t\beta^tP_t(\lambda)$, which is strictly decreasing in $\lambda$ by Lemma~\ref{lem:P}. So $\lambda^*$ is the unique fiscal-theory price level for the surplus $\bar s$, and $\sigma_A$ makes it the unique sequential equilibrium.
+\end{corollary}
+
+Choosing a target thus amounts to choosing the on-path surplus; given the surplus, the selection is the fiscal-theory one.
+
+\begin{remark}[Convex labor cost]\label{rem:convex}
+With $v(N)=\chi N^{1+\varphi}/(1+\varphi)$, constant-$\lambda$ continuations from $(P_{t-1},\Delta_{t-1})$ are no longer explicit, and dispersion is a state. Let $\Lambda_t(P_t)$ now be the set of $\lambda$ for which some constant-$\lambda$ continuation from $(P_{t-1},\Delta_{t-1})$ has period-$t$ price level $P_t$. The proof of Theorem~\ref{thm:select} uses four properties of the Calvo block: a constant-$\lambda$ continuation exists from every price level and dispersion; it converges, so that real debt stays bounded on it; the period-$t$ price of every constant-$\lambda$ continuation tends to the Calvo ceiling as $\lambda\to0$, uniformly over continuations, so that $\Lambda_t(P_t)$ contains no $\lambda$ below some positive number; and the present value of taxes diverges as the initial price level goes to zero when $\beta\Pib\ge1$. With these, and with $\sigma_A$ fixing one continuation for each anchor, the proof goes through with the same steps; the definition of a departure through $P_t$ means uniqueness of the Calvo continuation is never needed. The companion paper (\hyperlink{cite.companion}{Atashbar}, \hyperlink{cite.companion}{2026}) proves the four properties for log utility with a Frisch elasticity of at least one ($\varphi\le1$); there the uniform statement holds over all continuations. So Theorem~\ref{thm:select} holds in that case. For CRRA utility with $\varphi(1+|1-1/\sigma|)<1$ the companion proves them for continuations with bounded reset prices, so the theorem holds there among equilibria with bounded reset prices, with $\Lambda_t(P_t)$ defined through continuations with bounded reset prices.
+\end{remark}
+
+\paragraph{The size of the off-path booms.} In the calibration with log utility, a departure that drops the price level to 0.5 or 0.1 of target needs no re-anchoring: the old anchor still backs the debt. A drop to 0.01 needs $\nu\approx0.87$, a consumption boom of about 109 times $c^*$ in the next period, and a long-run price level 15\% above the old one. A drop to 0.001 needs a boom of about 1,770 times $c^*$. These booms never occur on the path; they are what make the deviations unprofitable. Section~\ref{sec:bill} shows how far they can be reduced, and by what.
+
+\section{The price of the off-path continuations}\label{sec:bill}
+
+Fix a node at which resetting firms have driven the price level to $P_t=d$, measured relative to the target path ($P^*=\lambda^*=1$), with nominal debt $D_t$ due. Write $b=D_t/(\tb d)$ for the real debt in units of the tax cap. For a continuation, let
+\[
+m_k=\frac{u'(c_{t+k})}{u'(c_t)}=\frac{\lambda_{t+k}P_{t+k}}{\lambda_td},\qquad M=\sup_km_k,\qquad R=\frac{\sup_km_k}{\inf_km_k}.
+\]
+$M$ is the dispersion of marginal utility and $R$ its range; under log utility they are ratios of consumption levels, and under CRRA utility the consumption range is $R^{1/\sigma}$.
+
+\subsection{Holding the peg}
+
+\begin{theorem}[The peg's bill]\label{thm:M}
+Consider strategies that hold the peg at every node, with taxes in $[0,\tb]$ and no transfers. Take a node after all private choices at $t$, and let $\bar\Lambda=\sup\{\lambda:D_t\le\tb[d+\beta V_{t+1}(\lambda;d)]\}$. Then every continuation equilibrium from the node has a constant $\lambda'\le\bar\Lambda$, and consumption satisfies $c_{t+k}\ge(u')^{-1}(\bar\Lambda P_{t+k}(\bar\Lambda))$ for all $k\ge1$ simultaneously. A variant of $\sigma_A$ that sets $s_t=\tb$ at a first departure with $D_t>\tb P_t$ and re-anchors at $\bar\Lambda$ attains the bound, up to an arbitrarily small margin in a non-generic case, and still selects. If $\beta\Pib>1$, then under log utility, as $d\to0$ with $D_t$ fixed,
+\[
+C_1\Big(\frac{D_t}{\tb}\Big)^{\frac1{1-a}}d^{-\frac1{1-a}}\le\frac{\underline c_{t+1}}{c^*}\le C_2\Big(\frac{D_t}{\tb}\Big)^{\frac1{1-a}}d^{-\frac1{1-a}}
+\]
+for constants $0<C_1<C_2$ depending on $(\beta,\theta,\eta)$. Under CRRA utility the exponent is $1/(\sigma(1-a))$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:N} a continuation has constant $\lambda'$ from $t+1$. Valuation with $s\le\tb$ requires $D_t\le\tb d+\beta\tb V_{t+1}(\lambda';d)$, and $V_{t+1}$ is strictly decreasing in $\lambda$, so $\lambda'\le\bar\Lambda$. By \eqref{eq:closed}, $\lambda P_{t+k}$ is increasing in $\lambda$, so $u'(c_{t+k})=\lambda'P_{t+k}(\lambda')\le\bar\Lambda P_{t+k}(\bar\Lambda)$ for every $k$. Attainment: the selection argument of Theorem~\ref{thm:select} needs only $\bar\Lambda\notin\Lambda_t(P_t)$, which fails only in a non-generic case where $\bar\Lambda-\varepsilon$ is used instead. Rate: by \eqref{eq:closed}, $P_{t+k}$ lies between $2^{-1/(\eta-1)}$ and $(1-\theta)^{-1/(\eta-1)}$ times $\min(\Pib^kd,\bar p)$ for $k\ge1$, with $\bar p=1/\lambda$. The climb from $d$ to $\bar p$ takes $k^*\approx\ln(\bar p/d)/\ln\Pib$ periods and $\beta^{k^*}=(d/\bar p)^a$, so $V_{t+1}\asymp\bar p^{\,1-a}d^{a}$. Backing gives $\bar\Lambda\asymp(d^a\tb/D_t)^{1/(1-a)}$, and $\underline c_{t+1}=1/(\bar\Lambda P_{t+1})$ with $P_{t+1}\asymp\Pib d$. Under CRRA, prices and $V$ do not depend on $\sigma$ (Lemma~\ref{lem:R}), so the boom is the log-utility boom to the power $1/\sigma$.
+\end{proof}
+
+At $\beta\Pib=1$, $a=1$ and the exponent is infinite: Theorem~\ref{thm:E}'s boundary seen from the other side. Table~\ref{tab:peg} gives numbers.
+
+\begin{table}[ht]\centering\small
+\caption{Minimum off-path boom when the peg is held (Theorem~\ref{thm:M}); debt due 60, $\tb=1$}\label{tab:peg}
+\begin{tabular}{lccccc}\toprule
+Depth $d$ & $0.1$ & $0.01$ & $10^{-3}$ & $10^{-4}$ & $10^{-6}$\\\midrule
+$\bar\Lambda$ & 1.36 & 0.866 & 0.534 & 0.328 & 0.124\\
+Minimum boom $\underline c_{t+1}/c^*$, $\sigma=1$ & 6.9 & 109 & 1,767 & 28,760 & $7.6\times10^6$\\
+Minimum boom, $\sigma=2$ & 2.6 & 10.4 & 42 & 170 & 2,760\\
+$\sigma_A$'s boom $\div$ minimum & 1.002 & 1.0002 & 1.00002 & 1.000002 & 1.0000000\\\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.9\textwidth}{\footnotesize Local exponents of the minimum boom in $1/d$ between successive points of the grid $d=0.5$, 0.1, 0.05, 0.01, $10^{-3}$, $10^{-4}$, $10^{-5}$: 1.106, 1.182, 1.201, 1.210, 1.211, 1.212, converging to $1/(1-a)=1.2116$. The boom scales with $(D_t/\tb)^{1/(1-a)}$: at $d=0.01$ it is 47 with debt 30.}
+\end{table}
+
+\subsection{A bound for every strategy}
+
+\begin{theorem}[No strategy escapes the bound]\label{thm:MCB}
+Consider any strategy with nominal rates $i_s\ge0$ chosen as any function of history, taxes in $[0,\tb]$, no transfers and no default; any $u$ and any labor cost. At a node after price setting and before households choose, every continuation equilibrium satisfies
+\[
+b\le S(M)\equiv\sum_{k\ge0}\beta^k\min\big((\Pib/\beta)^k,M\big).
+\]
+Hence $M\ge S^{-1}(b)\ge(b/C)^{1+a}$, with $C=\Pib/(\Pib-1)+1/(1-\beta)$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:val} with $s\le\tb$, $b\le\sum_k\beta^km_k$. The Euler equation gives $m_{k+1}/m_k=P_{t+k+1}/(\beta(1+i_{t+k})P_{t+k})\le\Pib/\beta$, using $i\ge0$ and Lemma~\ref{lem:ceil}. With $m_0=1$, $m_k\le\min((\Pib/\beta)^k,M)$, so $b\le S(M)$. Let $K=\ln M/\ln(\Pib/\beta)$. The terms with $k\le K$ sum to at most $\Pib^{K+1}/(\Pib-1)$, and those with $k>K$ to at most $\beta^KM/(1-\beta)=\Pib^K/(1-\beta)$. So $b\le C\Pib^K=CM^{1/(1+a)}$, since $\ln\Pib/\ln(\Pib/\beta)=1/(1+a)$.
+\end{proof}
+
+The bound uses only the Euler equation, the zero bound, the Calvo ceiling and the tax cap. It covers pegs, Taylor-type rules and forward guidance alike, and it does not need (L). Without the zero bound, $m_{k+1}/m_k$ is unbounded and the bound disappears. Without indexation, trend inflation is covered; indexation would remove the Calvo ceiling.
+
+\begin{corollary}[The off-path trade-off]\label{cor:T}
+If the largest tax a continuation levies is $\bar s$, then $D_t/P_t\le\bar s\,S(M)$. After a deflation to depth $d$, a continuation must deliver either taxes of order $(1-\beta)D_t/d$ (the case $M=1$) or dispersion of order $S^{-1}(D_t/(d\bar s))$.
+\end{corollary}
+
+\subsection{The frontier}
+
+For $M\ge1$, let $K=\lfloor\ln M/\ln(\Pib/\beta)\rfloor$, and let the \emph{zero-rate episode} $Z(M)$ be the continuation in which the rate is zero for $K$ periods and the peg holds afterwards, with $\lambda_t=1/(Md)$. So $\lambda_{t+k}=\lambda_t\beta^{-\min(k,K)}$, and $u'(c_t)=1/M$.
+
+\begin{theorem}[The frontier]\label{thm:F}
+Under (L) and any $u$:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $Z(M)$ has a Calvo price path, $1\le m_k\le M$ for all $k$, so $R=M$, and consumption never falls below $c^*$;
+\item its present value of a unit tax stream, in units of $d$, is at least $c'M^{1/(1+a)}$, with $c'=2^{-1/(\eta-1)}/(\Pib(1-\beta))$.
+\end{enumerate}
+Hence, for $b\ge c'$, the smallest dispersion any continuation needs satisfies $(b/C)^{1+a}\le M_{\min}(b)\le(b/c')^{1+a}$. The exponent $1+a$ is exact.
+\end{theorem}
+\begin{proof}
+\emph{Existence of prices.} By Lemma~\ref{lem:R}(a), resets lie in $[1/\Lambda,1/\lambda_t]$ with $\Lambda=\lambda_t\beta^{-K}$, whatever the price path. On the product of these intervals prices, and hence consumption $c=(u')^{-1}(\lambda P)$, lie in compact ranges, so the weights in Lemma~\ref{lem:R} are bounded by a constant times $(\beta\theta)^j$. The reset map is then continuous in the product topology, and the Schauder--Tychonoff theorem gives a fixed point.
+
+\emph{(i).} For $k\le K$, Lemma~\ref{lem:ceil} gives $m_k=\beta^{-k}P_{t+k}/d\le(\Pib/\beta)^k\le M$. For $k>K$, $\lambda=\Lambda$, so resets equal $1/\Lambda$, and $P_{t+K}\le d\Pib^K\le d\beta^KM=1/\Lambda$. The index is a CES mean of its previous value and $1/\Lambda$, so $P_{t+k}\le1/\Lambda$ for all $k\ge K$, and $m_k=\Lambda P_{t+k}/(\lambda_td)\le M$. Since $\lambda$ is nondecreasing, every reset is at least $1/\Lambda\ge d\Pib^K\ge d$, so prices never fall below $d$ and $m_k\ge1$. Then $u'(c_{t+k})=m_k/M\le1=u'(c^*)$.
+
+\emph{(ii).} Since $\theta=\Pib^{1-\eta}$ and every reset is at least $d\Pib^K$, $P_{t+k}^{1-\eta}\le(\Pib^kd)^{1-\eta}+(d\Pib^K)^{1-\eta}$, so $P_{t+k}\ge2^{-1/(\eta-1)}d\Pib^{\min(k,K)}$. Then $\sum_k\beta^km_k\ge2^{-1/(\eta-1)}\Pib^K\sum_{k\ge K}\beta^{k-K}=2^{-1/(\eta-1)}\Pib^K/(1-\beta)$, and $\Pib^K\ge M^{1/(1+a)}/\Pib$.
+
+The bounds on $M_{\min}$: apply (ii) at $M=(b/c')^{1+a}$, and Theorem~\ref{thm:MCB}.
+\end{proof}
+
+Under the peg, $m$ rises at most at the pace of prices, $\Pib$ per period. At the zero bound it rises at up to $\Pib/\beta$, the fastest the Euler equation allows, and during the episode resets keep prices rising close to the Calvo ceiling because future marginal utility of dollars is high. The episode lasts just long enough for consumption to return from the boom to $c^*$.
+
+\begin{table}[ht]\centering\small
+\caption{The off-path bill with one-period debt (log utility; debt 60, $\tb=1$)}\label{tab:frontier}
+\begin{tabular}{lcccccc}\toprule
+Depth $d$ & Bound $S^{-1}(b)$ & Zero-rate episode & Its length $K$ & Peg & Episode $\div$ bound & Peg $\div$ episode\\\midrule
+0.1 & 7.06 & 7.12 & 36 & 7.35 & 1.008 & 1.03\\
+0.01 & 102.5 & 103.3 & 76 & 115.4 & 1.008 & 1.12\\
+$10^{-3}$ & 1,528 & 1,540 & 116 & 1,872 & 1.008 & 1.22\\
+$10^{-4}$ & 22,833 & 23,023 & 156 & 30,464 & 1.008 & 1.32\\\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.92\textwidth}{\footnotesize $M$ is measured from period-$t$ consumption; the peg's $M=1/(\bar\Lambda d)$ exceeds its next-period boom in Table~\ref{tab:peg}. The episode length is optimized numerically. The local exponents of the bound converge to $1+a=1.175$ and those of the peg to $1/(1-a)=1.212$; the peg's excess grows like $d^{-a^2/(1-a)}$.}
+\end{table}
+
+The theorem's constants allow a factor of up to $(C/c')^{1+a}\approx1.5$ between the bound and the episode; the computed factor is 1.008 at every depth (Table~\ref{tab:frontier}). The ratio $\kappa_Z(b)\equiv R_Z^*(b)/S^{-1}(b)$ of the best episode to the bound has no limit as $b\to\infty$: it oscillates with period $\ln\Pib$ in $\ln b$, between about 1.00829 and 1.00839. The optimal $K$ sits about 8 quarters above the rule $\ln S^{-1}(b)/\ln(\Pib/\beta)$.
+
+\begin{conjecture}\label{conj:kappa}
+$\liminf_{b\to\infty}\kappa_Z(b)>1$: no continuation with one-period debt attains the bound of Theorem~\ref{thm:MCB} asymptotically.
+\end{conjecture}
+
+The reason to expect it is that the bound lets prices climb at the Calvo ceiling right up to the target, which no finite reset does.
+
+\subsection{Implementing the frontier}
+
+The selecting strategy can use episode continuations instead of the peg off the path. The anchor must then be chosen so that the deviant reset is suboptimal on the selected continuation; Lemma~\ref{lem:S} does this without any monotonicity property of the price level in the anchor.
+
+\begin{definition}[Strategy $\sigma_Z$]\label{def:sigmaZ}
+As $\sigma_A$, except at the first departure of a history, at a node $T$ with reset price $p_T$. Fix a small $\varepsilon>0$. At that node:
+\begin{enumerate}[leftmargin=*]
+\item The rate is zero at $T$, so the bond sells at par and $D_{T+1}=D_T$. Let $b_T=D_{T+1}/(\tb P_T)$, $M_F=\max\{((b_T+1)/c')^{1+a},\,\Pib/\beta\}$ and $K_T=\lfloor\ln M_F/\ln(\Pib/\beta)\rfloor\ge1$.
+\item For an anchor $\nu$, the $\nu$-episode is $\lambda_{T+k}=\nu\beta^{-\min(k,K_T)}$: zero rates at $T,\dots,T+K_T-1$, then the peg. For each $\nu$ fix one Calvo price path of the $\nu$-episode (one exists by the proof of Theorem~\ref{thm:F}); ``its episode'' refers to that path. Let $\nu^*_T=\sup\{\nu:$ every $\nu'\in(0,\nu]$ backs $D_{T+1}$ with $\alpha\le1$ on its episode$\}$, replaced by $(1-\varepsilon)\nu^*_T$ if the sup is not attained.
+\item Anchor: (a) if $\nu^*_T\beta^{-K_T}\le(1-\varepsilon)/p_T$, set $\nu_T=\nu^*_T$; (b) if $\nu^*_T\ge(1+\varepsilon)/p_T$, set $\nu_T=\nu^*_T$; (c) otherwise set $\nu_T=(1-\varepsilon)\beta^{K_T}/p_T$.
+\item Taxes are zero at $T$ and $\alpha_T\tb$ afterwards, with $\alpha_T$ the backing share on the selected episode.
+\end{enumerate}
+A later period is a departure if $\lambda_t$ or $P_t$ differs from the selected episode. At every departure after the first, the government follows the rule of $\sigma_A$: it holds the neutral peg from then on, sets $s_t=0$ and re-anchors at a constant $\nu_t\notin\Lambda_t(P_t)$ with $\alpha_t\le1$.
+\end{definition}
+
+By the proof of Theorem~\ref{thm:F}(ii) with $K_T$ held fixed, every $\nu\le1/(M_FP_T)$ backs: the proof needs only $(\Pib/\beta)^{K_T}\le1/(\nu P_T)$, and it gives a present value of taxes from $T+1$ of at least $c'\Pib\,\Pib^{K_T}\ge b_T+1$ in units of $\tb P_T$, where taxes starting at $T+1$ remove the term $m_0=1$. So $\nu^*_T\ge1/(M_FP_T)>0$, and in case (c) $\nu_T<\nu^*_T$. The second rule matters only for uniqueness: with zero rates at every departure, $\lambda$ would keep rising along a path with infinitely many departures, and a reset at one departure could be justified by later ones; with the peg held after a second departure, the argument of Theorem~\ref{thm:select} applies.
+
+\begin{proposition}[Unique implementation with episodes]\label{prop:Z}
+Assume (L), any $u$, and $\beta\Pib>1$. Then $\sigma_Z$ satisfies existence, and its unique outcome is the target path.
+\end{proposition}
+\begin{proof}
+Existence is as in Theorem~\ref{thm:select}: at a first departure, with the episode in place of the constant-$\lambda$ continuation (its prices exist by Theorem~\ref{thm:F}) and $\nu_T\le\nu^*_T$; at later departures, by Lemma~\ref{lem:nu}, which is where $\beta\Pib\ge1$ is used. Uniqueness: take an equilibrium outcome with a first departure at $T$. If there is no later departure, the Euler equation at $T$ with $i_T=0$ gives $\lambda_T=\beta\lambda_{T+1}=\nu_T$, so the realized $\lambda$ path from $T$ is the $\nu_T$-episode, with range $[\nu_T,\nu_T\beta^{-K_T}]$. In cases (a) and (c) it lies below $1/p_T$, and in case (b) above it. By Lemma~\ref{lem:S} the reset at $T$ is not optimal. If there is a second departure at $T_2$, the peg holds at every node from $T_2$ on, so $\lambda$ is constant from $T_2$ on and every reset from $T_2$ on is its reciprocal. The two cases in the proof of Theorem~\ref{thm:select} then apply from $T_2$: a departure followed by a non-departure contradicts $\nu_t\notin\Lambda_t(P_t)$, and departures in every period from $T_2$ on contradict valuation, since $D_{T_2}>0$: along the episode $D_t$ equals $\alpha_T\tb$ times the present value of the remaining episode taxes, which is positive.
+\end{proof}
+
+\begin{proposition}[Cost of $\sigma_Z$]\label{prop:Zcost}
+At every first-departure node where the price level did not rise ($P_T\le P_{T-1}$), the dispersion of the selected continuation is at most $M_F/(1-\varepsilon)$, so for $b_T+1\ge c'\Pib$ it is within the factor $(C/c')^{1+a}(1+1/b_T)^{1+a}/(1-\varepsilon)$ of the strategy-free bound $(b_T/C)^{1+a}$. At every first-departure node it is at most $\frac{1+\varepsilon}{(1-\varepsilon)^2}M_F^{(1+2a)/(1+a)}$. At later departure nodes the continuation is that of $\sigma_A$, whose cost is at least that of Theorem~\ref{thm:M}, and close to it when $\nu_t$ is taken near the largest admissible anchor (Table~\ref{tab:peg}).
+\end{proposition}
+\begin{proof}
+By the proof of Theorem~\ref{thm:F}(i), the episode at level $\nu$ has dispersion at most $\max(1/(\nu P_T),(\Pib/\beta)^{K_T})$, and $(\Pib/\beta)^{K_T}\le M_F$. In cases (a) and (b), $\nu_T\ge(1-\varepsilon)/(M_FP_T)$, where the factor $1-\varepsilon$ covers the case in which the sup is not attained, so the dispersion is at most $M_F/(1-\varepsilon)$. In case (c), $P_T\le P_{T-1}$ implies $p_T\le P_T$, because $P_T$ is a CES mean of $P_{T-1}$ and $p_T$; the dispersion is at most $\max(p_T/((1-\varepsilon)\beta^{K_T}P_T),M_F)$, and $\beta^{-K_T}\le M_F\Pib^{-K_T}<M_F$. For the general bound, case (c) has $p_T<(1+\varepsilon)/\nu^*_T\le(1+\varepsilon)M_FP_T/(1-\varepsilon)$, so the dispersion is below $\frac{1+\varepsilon}{(1-\varepsilon)^2}\beta^{-K_T}M_F$, and $\beta^{-K_T}\le M_F^{a/(1+a)}$.
+\end{proof}
+
+The deflation nodes are exactly where the bill is large. Pairing the fiscal anchor with a temporary zero-rate episode after a deflation, monetary and fiscal policy working together, pays the bill within the constant factor of Theorem~\ref{thm:F}, about 1.5, of the frontier, and in the computations an episode of optimized length comes within 0.8\%; the peg-only strategies pay more by a factor growing like $d^{-a^2/(1-a)}$.
+
+\subsection{Who selects}\label{sec:CB}
+
+A central bank that reacts to past private actions can also select, in the spirit of \hyperlink{cite.ack2010}{Atkeson et~al.} (\hyperlink{cite.ack2010}{2010}). Suppose in this subsection that within a period the central bank sets $i_t$ after resets and before households choose, and that the treasury is Ricardian: it sets taxes $s\ge0$ to back the debt at every history.
+
+\begin{proposition}[Selection by the central bank]\label{prop:CB}
+Assume (L), any $u$. Let the bank peg on the path; at the first date $T$ with $(p_T,\lambda_T)\ne(1/\lambda^*,\lambda^*)$, peg at $T$ and set $\beta(1+i_{T+1})=\lambda_T/\Lambda_T$, so that $\lambda_{T+2}=\Lambda_T$ on a continuation, where $\Lambda_T=\lambda_T$ if $\lambda_Tp_T\ne1$ and $\Lambda_T=(1+\epsilon)\lambda_T$ otherwise, for a fixed $0<\epsilon\le1/\beta-1$; then peg forever. Then a continuation equilibrium exists after every history, and every sequential equilibrium has $\lambda\equiv\lambda^*$ and resets $1/\lambda^*$.
+\end{proposition}
+\begin{proof}
+Uniqueness: at a first departure $T$, the Euler equations give $\lambda_{T+1}=\lambda_T$ and $\lambda_s=\Lambda_T$ for $s\ge T+2$. If $\lambda_Tp_T\ne1$, the path is constant at $\lambda_T\ne1/p_T$ and the reset at $T$ violates Lemma~\ref{lem:R}(b). If $\lambda_Tp_T=1$, then $1/p_T=\lambda_T$ is not a positive-weight mean of $\lambda_T$ and $\Lambda_T\ne\lambda_T$ with both carrying weight. Existence: after a departure, fix the implied $\lambda$ path; from $T+2$ resets are $1/\Lambda_T$, and the reset at $T+1$ solves $p=1/\tilde\lambda_{T+1}(p)$, a mean of $\lambda_T$ and $\Lambda_T$ with weights continuous in $p$, which has a fixed point by the intermediate value theorem. Taxes adjust. The rate $1+i_{T+1}=1/(\beta(1+\epsilon))\ge1$ respects the zero bound.
+\end{proof}
+
+For $T\ge1$ the peg's Euler equation already forces $\lambda_T=\lambda^*$, so the twist matters at $T=0$ and at off-path histories, where it pins the level a plain peg leaves free. The punishment can be arbitrarily small. But selection by the bank does not remove the bill. After resetting firms drive the price level to $d$, households may accommodate, the continuation keeps prices near the deflated level, and dispersion stays bounded by about 1.32 independently of $d$. By Corollary~\ref{cor:T} the treasury must then raise taxes of order $(1-\beta)D/d$: about 60 per period after a 99\% deflation, 100 times the on-path tax. With taxes capped, Theorem~\ref{thm:MCB} applies instead. Who selects is a modelling choice; the off-path bill for honouring nominal debt after a deep deflation is paid in taxes if they are unbounded, and in dispersion if they are not.
+
+\section{Rate hikes}\label{sec:hikes}
+
+\subsection{On the path}
+
+At date~0, unexpectedly and permanently, the peg moves to $\beta(1+i)=\Pi'\ge1$; real surpluses are unchanged. Debt has geometric maturity, $F_k=F\omega^k$ due at $k$. By the Euler equation $\lambda_k=\lambda_0\Pi'^{-k}$ on the selected path, so inflation converges to $\Pi'$; $\lambda_0$ is pinned by valuation, $F/(1-\beta\omega/\Pi')=s\sum_k(\beta/\Pi')^kP_k$. Table~\ref{tab:hikeA} gives the responses under log utility for $\Pi'=1.01$.
+
+\begin{table}[ht]\centering\small
+\caption{A permanent hike of 1\% a quarter on the selected path (log utility; inflation in \% per quarter; output relative to the old steady state, new steady state 0.997)}\label{tab:hikeA}
+\begin{tabular}{lccccccc}\toprule
+Debt & Average life & $\pi_0$ & $\pi_1$ & $\pi_4$ & First quarter $\pi>0$ & Output$_0$ & Output$_4$\\\midrule
+One-period & 1 quarter & $+0.77$ & $+0.82$ & $+0.92$ & 0 & 0.989 & 0.994\\
+$\omega=0.90$ & 2.5 years & $-1.39$ & $-0.68$ & $+0.33$ & 3 & 0.933 & 0.975\\
+$\omega=0.95$ & 5 years & $-3.77$ & $-2.06$ & $-0.09$ & 5 & 0.892 & 0.964\\
+$\omega=0.98$ & 12.5 years & $-9.86$ & $-4.65$ & $-0.66$ & 6 & 0.831 & 0.949\\\bottomrule
+\end{tabular}
+\end{table}
+
+These are standard fiscal-theory responses (\hyperlink{cite.sims2011}{Sims}, \hyperlink{cite.sims2011}{2011}; \hyperlink{cite.cochrane2023}{Cochrane}, \hyperlink{cite.cochrane2023}{2023}): a Fisherian response with short debt, less than one for one on impact with an output cost while prices catch up; and with long debt an initial disinflation, because the hike lowers the market value of long bonds, followed by the Fisher effect. The next result says the game selects the one-period row.
+
+\begin{proposition}[Selection at a positive peg]\label{prop:ZPi}
+Assume (L), log utility, one-period debt, $\beta\Pib>1$ and $1\le\Pi'<1/\beta$. Let $\sigma_Z(\Pi')$ peg at $\beta(1+i)=\Pi'$ on the path, with target $\lambda^*_t=\lambda^*_0\Pi'^{-t}$, and at a departure follow $\sigma_Z$ exactly, returning to the neutral peg $\beta(1+i)=1$ after the episode. Then $\sigma_Z(\Pi')$ satisfies existence, its unique outcome is the target path, and its off-path cost is that of Proposition~\ref{prop:Zcost}.
+\end{proposition}
+\begin{proof}
+Off the path the continuation depends only on the node's data, not on the on-path peg, so existence after departures, the uniqueness argument and the cost bound are those of Propositions~\ref{prop:Z} and~\ref{prop:Zcost}. On the path a Calvo price path exists for the falling $\lambda^*$: under log utility a reset is $(1/\lambda_s)\sum_jw_j\Pi'^j/\sum_jw_j$ with $w_j\propto(\beta\theta)^jP_{s+j}^{\eta-1}$, and $w_j/w_0\le\beta^j$ by Lemma~\ref{lem:ceil}, so resets lie in $[1/\lambda_s,1/((1-\beta\Pi')\lambda_s)]$. The reset map sends the corresponding product of intervals into itself, it is continuous because the weights decay geometrically, and Schauder--Tychonoff applies.
+\end{proof}
+
+For utility other than log, the off-path part of the proof is unchanged (Proposition~\ref{prop:Rsigma}); the on-path existence step needs geometric decay of the weights on the set of candidate paths, which we do not prove: in the long run of the target path $\lambda P$ is constant, so the weights approach those of the log case, $(\beta\theta\Pi'^{\eta})^j$, with $\beta\theta\Pi'^{\eta}=0.79$ at $\Pi'=1.01$.
+
+The sign of the on-path response comes from the surplus policy: a treasury whose surpluses respond to interest costs would target a different path. So the game does not prove that hikes are inflationary; it proves that, given the surplus policy, the fiscal-theory path is selected.
+
+\subsection{Off the path}
+
+A bank that insists on its on-path peg off the path pays more.
+
+\begin{proposition}[The peg-only bill at a higher peg]\label{prop:H}
+Assume (L), log utility, one-period debt and $1\le\Pi'<\min(\beta\Pib,1/\beta)$. Let $a(\Pi')=\ln(1/\beta)/\ln(\Pib/\Pi')$. Among strategies that hold $\beta(1+i)=\Pi'$ at every node with taxes in $[0,\tb]$, the minimum next-period boom after a deflation to $d$ is of order $(D_t/\tb)^{1/(1-a(\Pi'))}d^{-1/(1-a(\Pi'))}$.
+\end{proposition}
+\begin{proof}
+Resets lie in $[1/\lambda_s,1/((1-\beta\Pi')\lambda_s)]$ as in Proposition~\ref{prop:ZPi}. The Calvo recursion gives $P_{t+k}^{1-\eta}=\theta^kd^{1-\eta}+(1-\theta)\sum_{j\le k}\theta^{k-j}p_{t+j}^{1-\eta}$, and since $\theta\Pi'^{\eta-1}<1$ this yields $P_{t+k}\asymp\min(\Pib^kd,\bar p\Pi'^k)$ with $\bar p=1/\lambda$, uniformly. With $k^*=\ln(\bar p/d)/\ln(\Pib/\Pi')$, the terms of $V=\sum_k(\beta/\Pi')^kP_{t+1+k}$ grow at $\beta\Pib/\Pi'>1$ before $k^*$ and decay at $\beta$ after it, so $V\asymp\beta^{k^*}\bar p=\bar p^{1-a}d^a$. Backing gives the order of $\bar p$, and the boom is $\bar p/P_{t+1}$ with $P_{t+1}\asymp\Pib d$.
+\end{proof}
+
+The upper constant in the proof carries $1/(1-\beta\Pi')$, about $10^4$ at $\Pi'=1.01$, so the practical claim rests on the computed exponents: at $\Pi'=1$, 1.005 and 1.01 per quarter the minimum boom at $d=0.01$ is 109, 118 and 129, with local exponents 1.211, 1.236 and 1.268 against $1/(1-a(\Pi'))=1.212$, 1.236 and 1.268.
+
+\begin{proposition}[A high enough peg leaves no peg strategy]\label{prop:HE}
+If $\Pi'>\beta\Pib$, there is $\bar d>0$ such that after any deflation deeper than $\bar d$ no strategy that holds $\beta(1+i)=\Pi'$ with taxes in $[0,\tb]$ has a continuation equilibrium. This holds for any $u$.
+\end{proposition}
+\begin{proof}
+$P_{t+1+k}\le\Pib^{k+1}d$ gives $V\le\Pib d/(1-\beta\Pib/\Pi')$, and backing requires $D_t\le\tb(d+V\beta/\Pi')$, which fails for small $d$.
+\end{proof}
+
+In the calibration the threshold $\beta\Pib=1.0486$ per quarter is a nominal rate of about 25\% a year. The strategy-free bound of Theorem~\ref{thm:MCB} does not depend on the peg, and an episode that cuts to zero and returns to the neutral peg attains it at any $\Pi'$. So the ability to cut to zero off the path is what keeps fiscal selection cheap when rates are high.
+
+\section{Long-term debt}\label{sec:long}
+
+Let nominal claims $F_k\ge0$ fall due at $t+k$, with $F_0>0$ and $\sum_kF_k<\infty$; in examples $F_k=F\omega^k$ with market value $B=\sum_k\beta^kF_k=60$ at normal prices. Under the peg the nominal price of a claim due in $n$ periods is $\beta^n$ at every node, whatever happens, so there is no revaluation and the results of Sections~\ref{sec:select} and~\ref{sec:bill} for the peg hold with $D_t=\sum_k\beta^kF_k$. In particular the peg's bill does not depend on maturity: 115.4 at $d=0.01$ and 1,872 at $d=10^{-3}$. Off-path rate changes do revalue the debt. Write $q_k=\beta^k\lambda_{t+k}/\lambda_t$ for the nominal price at $t$ of a claim due at $t+k$ ($q$ is nonincreasing since $i\ge0$), $\psi_k=P_{t+k}/d\le\Pib^k$, so $m_k=q_k\psi_k\beta^{-k}$. Backing with capped taxes reads $\sum_kq_kF_k\le\tb d\sum_kq_k\psi_k$. With long debt the cheapest continuations may push some $m_k$ below $m_0=1$, so the bill is measured by the range $R$.
+
+\begin{theorem}[The exponent survives]\label{thm:L}
+Let $b_0=F_0/(\tb d)$ and $b_{par}=\sum_kF_k/(\tb d)$. Then $(b_0/C)^{1+a}\le S^{-1}(b_0)\le R_{\min}\le(b_{par}/c')^{1+a}$. For geometric maturity, $R_{\min}\asymp d^{-(1+a)}$ for every $\omega<1$.
+\end{theorem}
+\begin{proof}
+Lower bound: the debt's value is at least $F_0$, and $m_k\le\min((\Pib/\beta)^k,U)$ with $U=\max m$, so $\tb dS(U)\ge F_0$; and $\min m\le m_0=1$, so $R\ge U$. Upper bound: on $Z(M)$, $q_k\le1$, so the debt's value is at most $\sum_kF_k$; Theorem~\ref{thm:F} gives the tax value and $R=M$.
+\end{proof}
+
+\begin{proposition}[A sharper lower bound]\label{prop:LP}
+Let $c_k=\tb-F_k/(d\Pib^k)$. Every continuation satisfies $\sum_k\beta^km_kc_k\ge0$ with $m_0=1$, $m_{k+1}\le(\Pib/\beta)m_k$ and $L\le m_k\le U$, $L\le1\le U$. So $R\ge R_{LP}\equiv\inf\{U/L:\text{this linear program is feasible}\}$. When $F_k/\Pib^k$ is decreasing, $c_k$ changes sign once, and some optimal path has $m_0=1$, $m_k=L$ for $1\le k\le j$, and then rises at the rate $\Pib/\beta$, except possibly in its first and last steps, up to $U$.
+\end{proposition}
+\begin{proof}
+The constraint follows from backing and $P_{t+k}\le\Pib^kd$, since $q_kF_k=\beta^km_kF_k/\psi_k\ge\beta^km_kF_k/\Pib^k$. For the shape of the optimum, let $k_0$ be the date at which $c_k$ turns positive, and take any feasible $m$. From $k_0$ on, replace $m_k$ by $\min(U,(\Pib/\beta)^{k-k_0}m_{k_0})$, which is at least $m_k$ where $c_k\ge0$. Before $k_0$, for $k\ge1$, replace $m_k$ by $\max(L,(\beta/\Pib)^{k_0-k}m_{k_0})$, the smallest value from which $m_{k_0}$ can still be reached, which is at most $m_k$ where $c_k<0$. The new path is feasible and its sum is no smaller.
+\end{proof}
+
+In every case computed, including exact LP solves, the minimum is at $L=1$. Theorem~\ref{thm:L} fixes the exponent; Proposition~\ref{prop:LP} gives the level, which for long debt is far above $S^{-1}(b_0)$.
+
+\paragraph{The sustained hike.} Let $H(n,K)$ be the continuation in which the bank sets $\beta(1+i)=\Pib$ for $n$ quarters, a nominal rate of $\Pib/\beta-1\approx7.0\%$ a quarter, then $i=0$ for $K$ quarters, then the neutral peg; let $M=1/(\lambda_td)$. Holding $m$ flat while prices reflate at the Calvo ceiling requires $\lambda$ to fall at $\Pib$, which is this hike: it keeps consumption flat while it devalues every claim due after it by $(\beta/\Pib)^n$.
+
+\begin{theorem}[An explicit upper bound with long debt]\label{thm:LH}
+Suppose $(\Pib/\beta)^K\le M$ and $n+K\le M^{\eta-1}/(1-\theta)$, and let $c_P=3^{-1/(\eta-1)}$. On $H(n,K)$: (a) $m_k\le M$ for all $k$ and $m_k\to M$; (b) $m_k\ge c_P$, so $R\le M/c_P$; (c) the debt's value is at most $\tb d\,b_H(n)$, with $b_H(n)=[\sum_{k\le n}(\beta/\Pib)^kF_k+(\beta/\Pib)^n\sum_{k>n}F_k]/(\tb d)$, and the taxes' value is at least $\tb d\,c_P\beta^n\Pib^K/(1-\beta)$. Prices on $H(n,K)$ exist as in Theorem~\ref{thm:F}. Hence, with $K=\lfloor\ln M/\ln(\Pib/\beta)\rfloor$, $R_{\min}\le\min_n c_P^{-1}[\Pib(1-\beta)b_H(n)/(c_P\beta^n)]^{1+a}$, the minimum being over the $n$ for which the second condition holds at that $M$; it holds at every entry of Table~\ref{tab:long}.
+\end{theorem}
+\begin{proof}
+(a) For $k\le n$, $\lambda_{t+k}P_{t+k}\le\lambda_t\Pib^{-k}\Pib^kd$, so $m_k\le1$. For $n<k\le n+K$, $m_k\le(\Pib/\beta)^{k-n}\le M$. After $n+K$, resets equal $1/\Lambda=Md\Pib^n\beta^K\ge d\Pib^{n+K}$, and by CES induction $P\le1/\Lambda$, so $m_k\le M$, with equality in the limit. (b) By Lemma~\ref{lem:R}(a) a reset is at least $\min(1/\lambda_s,1/\Lambda)$; write it as $d\Pib^sA_s$ with $A_s\ge\min(M,\Pib^{n+K-s})$. Since $\theta=\Pib^{1-\eta}$, for $k\le n+K$, $P_{t+k}^{1-\eta}\le(d\Pib^k)^{1-\eta}[2+(1-\theta)kM^{1-\eta}]\le3(d\Pib^k)^{1-\eta}$, so $P_{t+k}\ge c_Pd\Pib^k$, which gives $m_k\ge c_P$ up to $n+K$; afterwards $P$ is a CES mean of quantities at least $c_Pd\Pib^{n+K}$. (c) $q_k=(\beta/\Pib)^k$ for $k\le n$, then $(\beta/\Pib)^n$ during the zero-rate phase, then smaller. For taxes, sum from $n+K$ on, where $m_k\ge c_P(\Pib/\beta)^K$.
+\end{proof}
+
+\paragraph{Effective debt.} For a maturity structure, let
+\[
+B_j=\sum_{k<j}(\beta/\Pib)^kF_k+(\beta/\Pib)^j\sum_{k\ge j}F_k,\qquad B^*=\min_j\beta^{-j}B_j,\ \text{attained at }j^*.
+\]
+$B_j$ is the value of the debt after $j$ quarters of the hike, with later claims at par, and $\beta^{-j}$ is what the delay costs the tax base.
+
+\begin{proposition}[Reduction to one-period debt]\label{prop:LA}
+Let $F_k\le C_F\omega^k$ with $\omega<1$ and $F_0>0$. Suppose that the linear program of Proposition~\ref{prop:LP} is solved at $L=1$, and that $\kappa_Z(b)$ has $\liminf$ and $\limsup$ in $[1.0083,1.0084]$ as $b\to\infty$ (both are computed inputs; see Section~\ref{sec:bill}). Then as $d\to0$:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $R_{LP}(F,d)=S^{-1}(B^*/(\tb d))(1+o(1))$;
+\item the best hike path has $R_H^*(F,d)=R_Z^*(B^*/(\tb d))(1+o(1))$, with $n\to j^*$;
+\item so $\liminf$ and $\limsup$ of $R_H^*/R_{LP}$ are those of $\kappa_Z$, in $[1.0083,1.0084]$ for every maturity. The $o(1)$ terms decay like the larger of $d$ and $\omega^K\asymp d^{\ln(1/\omega)/\ln\Pib}$;
+\item the ratio $R_{LP}(F,d)/R_{LP}(\text{one-period},d)$ is $(B^*/B)^{1+a}$ up to a small oscillation, because $S(U)/U^{1/(1+a)}$ oscillates with period $\ln(\Pib/\beta)$ in $\ln U$, by about 0.02\% in the calibration.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[Proof sketch]
+LP side: with $L=1$ and switch date $j$, the debt term is $\sum_{k<j}(\beta/\Pib)^kF_k/d$ before $j$ and $(\beta/\Pib)^jF_k/d$ during the climb of length $K_U$; the terms after the climb are $O(\omega^{K_U})$ relative to the rest. The tax term is $\sum_{k<j}\beta^k+\beta^jS(U)$, whose first part is bounded while $S(U)\to\infty$. So the LP reduces to $S(U)\ge\beta^{-j}B_j/(\tb d)(1+o(1))$, minimized over $j$. Path side: on $H(n,K)$ the debt term is exact in the hike phase, and by step (b) of Theorem~\ref{thm:LH} $P_{t+n}/(d\Pib^n)\to1$, so the hike phase loses nothing in the limit. From $t+n$ the path is a one-period episode with debt $\beta^{-n}B_n/(\tb d)(1+o(1))$. Since $K\approx\ln M/\ln(\Pib/\beta)$, $M\asymp d^{-(1+a)}$ and $\ln(\Pib/\beta)=(1+a)\ln\Pib$, the tail is $\omega^K\asymp d^{\ln(1/\omega)/\ln\Pib}$; the bounded part of the tax term adds a relative error of order $d$. Taking ratios gives (iii).
+\end{proof}
+
+\begin{corollary}[How long to hike]\label{cor:LA}
+For $F_k=F\omega^k$, let $x=\beta\omega/\Pib$. Then $\beta^{-j}B_j=F\beta^{-j}[1/(1-x)+Dx^j]$ with $D=1/(1-\omega)-1/(1-x)$, and over continuous $j$ the minimizer is
+\[
+n^*=\frac{\ln\big[\omega(1-\beta/\Pib)\ln(\Pib/\omega)\big/\big((1-\omega)\ln(1/\beta)\big)\big]}{\ln\big(\Pib/(\beta\omega)\big)}.
+\]
+A hike is optimal ($n^*>0$) exactly when $\omega(1-\beta/\Pib)\ln(\Pib/\omega)>(1-\omega)\ln(1/\beta)$.
+\end{corollary}
+\begin{proof}
+With $F_k=F\omega^k$, the first sum is $F(1-x^j)/(1-x)$ and the tail is $Fx^j/(1-\omega)$, which gives the formula; setting the derivative of $\beta^{-j}[1/(1-x)+Dx^j]$ to zero gives $\ln(1/\beta)[1/(1-x)+Dx^j]=-Dx^j\ln x$, which solves to the stated $n^*$ after substituting $D=\omega(1-\beta/\Pib)/((1-\omega)(1-x))$ and $-\ln x-\ln(1/\beta)=\ln(\Pib/\omega)$.
+\end{proof}
+
+In the calibration the threshold is $\omega=0.047$, an average life of 1.05 quarters, so almost any maturity beyond one quarter calls for an off-path hike. The formula gives $n^*=13.0$, 21.9 and 48.6 quarters for $\omega=0.90$, 0.95 and 0.99; the searches found 13, 22 and 44--47. The effective debt is $B^*/B=0.83$, 0.72 and 0.50 of market value, which cuts the bill by $(B^*/B)^{1+a}=0.80$, 0.68 and 0.44.
+
+\begin{table}[ht]\centering\small
+\caption{The off-path bill with long debt: range $R$ (log utility; market value 60, $\tb=1$)}\label{tab:long}
+\begin{tabular}{llccccccc}\toprule
+$d$ & $\omega$ (avg.\ life) & $R_{LP}$ & Best $H(n,K)$ & $(n,K)$ & Best $\div R_{LP}$ & Theorem~\ref{thm:LH} & Episode & Peg\\\midrule
+0.01 & 0 (1 qtr) & 102.5 & 103.3 & (0, 76) & 1.008 & 212 & 103.3 & 115.4\\
+0.01 & 0.90 (2.5 yrs) & 82.2 & 82.9 & (13, 72) & 1.008 & 170 & 114.3 & 115.4\\
+0.01 & 0.95 (5 yrs) & 69.3 & 70.1 & (22, 70) & 1.012 & 144 & 126.2 & 115.4\\
+0.01 & 0.99 (25 yrs) & 39.0 & 42.1 & (44, 47) & 1.078 & 93 & -- & 115.4\\
+$10^{-3}$ & 0 & 1,528 & 1,540 & (0, 116) & 1.008 & 3,164 & 1,540 & 1,872\\
+$10^{-3}$ & 0.90 & 1,228 & 1,238 & (13, 112) & 1.008 & 2,545 & 1,704 & 1,872\\
+$10^{-3}$ & 0.95 & 1,041 & 1,051 & (22, 110) & 1.009 & 2,160 & 1,889 & 1,872\\
+$10^{-3}$ & 0.99 & 626 & 654 & (45, 92) & 1.046 & 1,398 & -- & 1,872\\\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\textwidth}{\footnotesize On every best path the deepest slump is 1, so $R$ is the peak boom. The best hike rate in every search is $\beta(1+i)=\Pib$. At 25-year debt the ratio to $R_{LP}$ falls toward the one-period band with depth: 1.078, 1.046, 1.031 and 1.022 at $d=10^{-2},\dots,10^{-5}$. ``Episode'' cuts to zero at once, and the entry is the interior local minimum over the length $K$ of the episode. It values the long claims near par, so with an average life of five years it is worse than the peg. With an average life of 25 years the range rises with $K$ from the peg's value for every $K$ computed (up to 96 at $d=0.01$ and up to 160 at $d=10^{-3}$), there is no interior minimum, and no entry is given.}
+\end{table}
+
+So with long debt the cheapest backstop found in this measure is a sustained hike at the pace of the fastest reflation, followed by a zero-rate episode and the peg; with one-period debt it is a cut to zero. The off-path and on-path responses use the same mechanism: a sustained higher nominal rate devalues long claims.
+
+\section{Robustness and welfare}\label{sec:robust}
+
+\subsection{Utility curvature}
+
+\begin{proposition}[Utility curvature does not move the bounds]\label{prop:Rsigma}
+Theorems~\ref{thm:MCB}, \ref{thm:F}, \ref{thm:L} and~\ref{thm:LH}, Propositions~\ref{prop:Z}, \ref{prop:Zcost} and~\ref{prop:LP}, and Corollary~\ref{cor:LA} hold for every $u$, with dispersion and range measured in marginal utility. So does the argument of Proposition~\ref{prop:LA}, given its two computed inputs for that $u$; they were computed only under log utility. Under CRRA utility the consumption range is $R^{1/\sigma}$. The hike length $n^*$ does not involve $u$.
+\end{proposition}
+\begin{proof}
+The proofs use only the Euler equation, the zero bound and the Calvo ceiling; Lemma~\ref{lem:R}(a) and~(b); and, for existence of prices, continuity of the weights, which holds for any $u$ on the compact sets used.
+\end{proof}
+
+\begin{table}[ht]\centering\small
+\caption{The bill $R$ in marginal utility under CRRA utility ($d=0.01$, market value 60)}\label{tab:crra}
+\begin{tabular}{llccccc}\toprule
+Debt & Best path & $\sigma=0.5$ & $\sigma=1$ & $\sigma=2$ & $\sigma=5$ & LP bound\\\midrule
+One-period & $n=0$, $K=76$ & 103.311 & 103.328 & 103.337 & 103.343 & 102.5\\
+$\omega=0.95$ & $n=22$, $K=70$ & 70.069 & 70.081 & 70.087 & 70.090 & 69.3\\
+$\omega=0.99$ & $n=44$, $K=47$ & 42.0695 & 42.0702 & 42.0706 & 42.0708 & 39.0\\\bottomrule
+\end{tabular}
+\end{table}
+
+The best $(n,K)$ is the same at every $\sigma$, and $R$ moves by less than 0.03\% between $\sigma=0.5$ and $\sigma=5$: on these paths prices sit at the Calvo ceiling through the climb, where the reset weights do not matter. In consumption the peak booms are 10.2, 8.4 and 6.5 times $c^*$ at $\sigma=2$, and 2.5, 2.3 and 2.1 at $\sigma=5$.
+
+\subsection{Price dispersion and hours}
+
+Under (L) with a common labor market, price dispersion does not enter prices, but it enters hours, $N=c\Delta$. The firms that reset at the deflation node post about $(1-\theta)^{1/(\eta-1)}d\approx0.76d$, and while the price level climbs at the Calvo ceiling this cohort's share of output grows like $\theta^k\Pib^{\eta k}=\Pib^k$. So dispersion rises by roughly the reflation factor. On the one-period episode at $d=0.01$, dispersion peaks at 41, at $k=63$. Hours peak at 136 times normal at the node itself, where they equal the consumption boom of 103 times the node's dispersion of 1.32; the dispersion-driven hours come later in the climb. The bills above count marginal-utility dispersion, not hours.
+
+\subsection{Convex labor cost}
+
+With $v'(N)=\chi N^{\varphi}$, log utility and a common labor market, the nominal wage is $\chi N^{\varphi}/\lambda$ and a reset is $\mu$ times a weighted mean of future wages. The lower bounds of Theorem~\ref{thm:MCB} and Proposition~\ref{prop:LP} use only the Euler equation, the zero bound, the Calvo ceiling and the tax cap, so they hold for any labor cost. What changes is whether the paths above attain them. Dispersion now raises marginal cost: resets stay high after the boom, prices overshoot, and a slump follows. The results in Table~\ref{tab:convex} are numerical; only fully converged solves are reported.
+
+\begin{table}[ht]\centering\small
+\caption{Convex labor cost, numerical ($d=0.01$, log utility)}\label{tab:convex}
+\begin{tabular}{llcccc}\toprule
+Labor cost & Debt, path & $R$ & Peak boom & Deepest slump\\\midrule
+(L) & one-period, episode $K=76$ & 103.3 & 103.3 & 1\\
+$\varphi=1$ & one-period, peg & 397 & 85.5 & 4.6\\
+$\varphi=1$ & one-period, episode $K=50$ / 65 / 76 & 329 / 322 / 320 & 82.0 & 3.9\\
+(L) & $\omega=0.95$, cut to zero $(0,70)$ & 126 & 126 & 1\\
+(L) & $\omega=0.95$, hike $(22,70)$ & 70.1 & 70.1 & 1\\
+$\varphi=1$ & $\omega=0.95$, cut to zero $(0,70)$ & 402 & 97.9 & 4.1\\
+$\varphi=1$ & $\omega=0.95$, hike $(22,70)$ & 240 & 52.5 & 4.6\\
+$\varphi=0.5$ & $\omega=0.95$, hike $(22,70)$ & 226 & 54.4 & 4.2\\\bottomrule
+\end{tabular}
+\end{table}
+
+The prescription survives in the marginal-utility measure: with five-year debt the sustained hike cuts $R$ from 402 to 240 at Frisch elasticity one, and with one-period debt an episode beats the peg, 320 against 397. The frontier does not: the best paths found are about three times the strategy-free bound, and the excess is the slump after the boom. Either the bound is loose here, because it ignores dispersion, or a path that manages the overshoot does better; that is open. For $K\ge90$, at $d=10^{-3}$, and in the one-period case at $\varphi=0.5$, the damped price-path iteration cycles (error 0.1--0.6) instead of converging, and we report no numbers; whether this is numerical or reflects several price paths is open, as is the depth exponent under convex cost. Implementation is also open: Lemma~\ref{lem:S} generalizes to nominal wages, but the wage path depends on dispersion, so the anchor rule of $\sigma_Z$ cannot be stated from the $\lambda$ path alone. Selection with the peg (Theorem~\ref{thm:select}) holds under convex cost as stated in Remark~\ref{rem:convex}.
+
+\subsection{A utility-based cost reverses the maturity ranking}\label{sec:welfare}
+
+$R$ measures the peak of marginal-utility dispersion, not how long a boom lasts or the hours it takes. Table~\ref{tab:welfare} reports beside it the discounted loss of each continuation against the target path,
+\[
+\mathcal L=\sum_k\beta^k\big[u(1)-v(1)-u(c_{t+k})+v(N_{t+k})\big],\qquad N=c\Delta,
+\]
+with log utility and $v(N)=\chi N$, $\chi=(\eta-1)/\eta$.
+
+\begin{table}[ht]\centering\small
+\caption{Range $R$ and utility loss $\mathcal L$ of off-path continuations ($d=0.01$, market value 60)}\label{tab:welfare}
+\begin{tabular}{llccccc}\toprule
+Debt & Path & $R$ & Loss $\mathcal L$ & Peak $\Delta$ & Peak hours (at $k$)\\\midrule
+One-period & episode, $K=76$ & 103.3 & 4,102 & 41 & 136 (0)\\
+One-period & episode, $K=50$ & 105.1 & 4,359 & 49 & 139 (0)\\
+One-period & peg & 115.4 & 6,970 & 89 & 152 (0)\\
+$\omega=0.95$ & cut to zero, $K=70$ & 126.2 & 5,160 & 49 & 167 (0)\\
+$\omega=0.95$ & cut to zero, $K=90$ & 128.5 & 5,145 & 49 & 167 (0)\\
+$\omega=0.95$ & hike $n=5$, $K=70$ & 95.8 & 5,386 & 52 & 169 (5)\\
+$\omega=0.95$ & hike $n=11$, $K=70$ & 78.2 & 6,319 & 61 & 194 (11)\\
+$\omega=0.95$ & hike $n=22$, $K=70$ & 70.1 & 10,600 & 105 & 328 (22)\\\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.9\textwidth}{\footnotesize With $\varphi=1$ the loss is about 223,000 for the cut to zero and 792,000 for the hike.}
+\end{table}
+
+By discounted utility the ranking with long debt reverses. The sustained hike minimizes $R$ but costs about twice as much utility as cutting to zero, and the loss rises with the length of the hike. During the hike $m$ is flat, so consumption stays at its peak for $n$ quarters instead of declining at once; and prices climb at the Calvo ceiling for $n+K$ quarters instead of $K$, so dispersion and hours rise further (peak dispersion 105 against 49). With one-period debt the ranking survives: the episode beats the peg in utility too, 4,102 against 6,970. So ``hike with long debt'' answers a stated question, minimizing the marginal-utility range, and not the welfare question. Which continuation minimizes the utility loss with long debt is open; among the paths computed it is a cut to zero with $K$ near 90.
+
+\section{Conclusion}
+
+With sticky prices, a government with capped taxes can make the fiscal-theory price level the unique sequential-equilibrium outcome of a Calvo New Keynesian game under a peg, provided Calvo prices can outpace discounting ($\beta\Pib\ge1$); otherwise no strategy that holds the peg can. The selecting strategy under-backs after a departure and re-anchors the nominal path after a deep deflation. The price is off-path continuations that are not uniformly bounded, and that price can be stated: a marginal-utility range of order $d^{-(1+a)}$ after a deflation to $d$, for any strategy whatever, attained in the computations to within one percent by a zero-rate episode, and with long debt approached by a sustained hike followed by such an episode, at the one-period price of an effective debt below the market value (by a proof sketch that rests on two computed inputs). In utility terms the reflation these continuations need creates price dispersion and hours costs of the same order, and with long debt that reverses the ranking of off-path policies among the paths computed. Open questions include whether the one-period frontier constant exceeds one in the limit (Conjecture~\ref{conj:kappa}), the off-path bill and its implementation under convex labor cost, and which continuation minimizes the utility loss.
+
+\section{How this work was carried out}\label{sec:ai}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Claude
+Fable~5.2 (Anthropic) and Astra~6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (``The
+Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and
+step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results
+to pursue and set the standards of verification. Under that direction the AI systems were used to derive
+and check the proofs, to write the programs, to run the computations and to draft the text. The author is
+responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Every statement and every proof was derived again in two separate
+AI-assisted readings. They found no main theorem false, and they led to these changes against the first
+draft. The proof of Theorem~\ref{thm:E} now uses the initial node only. The bound of Lemma~\ref{lem:X}
+depends on the debt due at the node. Proposition~\ref{prop:O} no longer calls the deflationary path a
+sequential-equilibrium outcome. The uniqueness part of Theorem~\ref{thm:select} was rewritten so that it
+also covers paths with infinitely many departures; for the same reason $\sigma_Z$ now runs its zero-rate
+episode at the first departure only and holds the peg after a second one. Summary statements were narrowed:
+the impossibility for $\beta\Pib<1$ is for strategies that hold the peg, and the sustained hike is the
+cheapest continuation found, not a proved optimum.
+
+Theorems~\ref{thm:E}, \ref{thm:H}, \ref{thm:select}, \ref{thm:M}, \ref{thm:MCB}, \ref{thm:F}, \ref{thm:L}
+and~\ref{thm:LH}, the lemmas, Propositions~\ref{prop:O}, \ref{prop:Z}, \ref{prop:Zcost}, \ref{prop:CB},
+\ref{prop:ZPi}, \ref{prop:H}, \ref{prop:HE}, \ref{prop:LP} and~\ref{prop:Rsigma}, and
+Corollaries~\ref{cor:ftpl}, \ref{cor:T} and~\ref{cor:LA} are proved under their stated assumptions.
+Proposition~\ref{prop:LA} is a proof sketch that rests on two computed inputs. Remark~\ref{rem:convex}
+rests on the companion paper. The following are computed and not proved: the factor 1.008 between the best
+zero-rate episode and the bound, and its oscillation; every table; the statement that the linear program of
+Proposition~\ref{prop:LP} is solved at $L=1$; the results under convex labor cost; and the utility losses.
+Conjecture~\ref{conj:kappa} is open. All programs were run again on another occasion and reproduce the
+numbers in the text.
+
+\textbf{Limits:} The main results are for linear disutility of labor; with convex labor cost only the
+selection theorem is extended, and the off-path bill is numerical, with cases in which the iteration did not
+converge. Taxes are lump-sum and capped, there are no transfers and no default, and prices are not indexed.
+Deviations are aggregate: resetting firms post a common price. The impossibility for $\beta\Pib<1$ covers
+strategies that hold the peg at every node; whether a strategy that lowers the rate off the path can select
+there is not studied. The selection runs on off-path continuations with very large booms, of the order of
+100 times normal consumption after a 99\% deflation, and a reader who rejects such continuations is left
+with Theorem~\ref{thm:H}. The numbers use one quarterly calibration. Which continuation minimizes the
+utility loss with long debt is open.
+
+\begin{thebibliography}{99}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\bibitem{abadi2026}
+Joseph Abadi.
+\newblock Fiscal policy as a nominal anchor.
+\newblock Working Paper 26-55, Federal Reserve Bank of Philadelphia, November
+  2026.
+
+\bibitem{alwz2026}
+George-Marios Angeletos, Chen Lian, Christian~K. Wolf, and Dalton~Rongxuan
+  Zhang.
+\newblock Monetary-fiscal interactions: A reappraisal.
+\newblock NBER Working Paper 35642, National Bureau of Economic Research,
+  August 2026.
+\newblock Revised September 2026.
+
+\bibitem{as2014}
+Guido Ascari and Argia Sbordone.
+\newblock The macroeconomics of trend inflation.
+\newblock \emph{Journal of Economic Literature}, 52\penalty0 (3):\penalty0
+  679--739, 2014.
+\newblock \doi{10.1257/jel.52.3.679}.
+
+\bibitem{companion}
+Tohid Atashbar.
+\newblock An invariant price range for the nonlinear {Calvo} model.
+\newblock Companion paper, 2026.
+\newblock Repository:
+  \url{https://github.com/tatashbar/nonlinear-calvo-invariant-price-range}.
+\newblock \doi{10.5281/zenodo.24960277}.
+
+\bibitem{ack2010}
+Andrew Atkeson, V.~V. Chari, and Patrick~J. Kehoe.
+\newblock Sophisticated monetary policies.
+\newblock \emph{Quarterly Journal of Economics}, 125\penalty0 (1):\penalty0
+  47--89, 2010.
+\newblock \doi{10.1162/qjec.2010.125.1.47}.
+
+\bibitem{bassetto2002}
+Marco Bassetto.
+\newblock A game-theoretic view of the fiscal theory of the price level.
+\newblock \emph{Econometrica}, 70\penalty0 (6):\penalty0 2167--2195, 2002.
+\newblock \doi{10.1111/j.1468-0262.2002.00437.x}.
+
+\bibitem{bassetto2005}
+Marco Bassetto.
+\newblock Equilibrium and government commitment.
+\newblock \emph{Journal of Economic Theory}, 124\penalty0 (1):\penalty0
+  79--105, 2005.
+\newblock \doi{10.1016/j.jet.2004.06.001}.
+
+\bibitem{bw2005}
+Pierpaolo Benigno and Michael Woodford.
+\newblock Inflation stabilization and welfare: The case of a distorted steady
+  state.
+\newblock \emph{Journal of the European Economic Association}, 3\penalty0
+  (6):\penalty0 1185--1236, 2005.
+
+\bibitem{buiter2002}
+Willem~H. Buiter.
+\newblock The fiscal theory of the price level: A critique.
+\newblock \emph{Economic Journal}, 112\penalty0 (481):\penalty0 459--480, 2002.
+\newblock \doi{10.1111/1468-0297.00726}.
+
+\bibitem{calvo1983}
+Guillermo~A. Calvo.
+\newblock Staggered prices in a utility-maximizing framework.
+\newblock \emph{Journal of Monetary Economics}, 12\penalty0 (3):\penalty0
+  383--398, 1983.
+\newblock \doi{10.1016/0304-3932(83)90060-0}.
+
+\bibitem{ck1990}
+V.~V. Chari and Patrick~J. Kehoe.
+\newblock Sustainable plans.
+\newblock \emph{Journal of Political Economy}, 98\penalty0 (4):\penalty0
+  783--802, 1990.
+\newblock \doi{10.1086/261706}.
+
+\bibitem{cochrane2001}
+John~H. Cochrane.
+\newblock Long-term debt and optimal policy in the fiscal theory of the price
+  level.
+\newblock \emph{Econometrica}, 69\penalty0 (1):\penalty0 69--116, 2001.
+\newblock \doi{10.1111/1468-0262.00179}.
+
+\bibitem{cochrane2011}
+John~H. Cochrane.
+\newblock Determinacy and identification with {Taylor} rules.
+\newblock \emph{Journal of Political Economy}, 119\penalty0 (3):\penalty0
+  565--615, 2011.
+\newblock \doi{10.1086/660817}.
+
+\bibitem{cochrane2023}
+John~H. Cochrane.
+\newblock \emph{The Fiscal Theory of the Price Level}.
+\newblock Princeton University Press, 2023.
+
+\bibitem{cgw2012}
+Olivier Coibion, Yuriy Gorodnichenko, and Johannes Wieland.
+\newblock The optimal inflation rate in new {Keynesian} models: Should central
+  banks raise their inflation targets in light of the zero lower bound?
+\newblock \emph{Review of Economic Studies}, 79\penalty0 (4):\penalty0
+  1371--1406, 2012.
+\newblock \doi{10.1093/restud/rds013}.
+
+\bibitem{dn2010}
+Tatiana Damjanovic and Charles Nolan.
+\newblock Relative price distortions and inflation persistence.
+\newblock \emph{Economic Journal}, 120\penalty0 (547):\penalty0 1080--1099,
+  2010.
+
+\bibitem{ew2003}
+Gauti~B. Eggertsson and Michael Woodford.
+\newblock The zero bound on interest rates and optimal monetary policy.
+\newblock \emph{Brookings Papers on Economic Activity}, 2003\penalty0
+  (1):\penalty0 139--233, 2003.
+\newblock \doi{10.1353/eca.2003.0010}.
+
+\bibitem{gali2015}
+Jordi Gal{\'i}.
+\newblock \emph{Monetary Policy, Inflation, and the Business Cycle: An
+  Introduction to the New Keynesian Framework and Its Applications}.
+\newblock Princeton University Press, second edition, 2015.
+
+\bibitem{kp1999}
+Narayana~R. Kocherlakota and Christopher Phelan.
+\newblock Explaining the fiscal theory of the price level.
+\newblock \emph{Federal Reserve Bank of Minneapolis Quarterly Review},
+  23\penalty0 (4):\penalty0 14--23, 1999.
+\newblock \doi{10.21034/qr.2342}.
+
+\bibitem{leeper1991}
+Eric~M. Leeper.
+\newblock Equilibria under `active' and `passive' monetary and fiscal policies.
+\newblock \emph{Journal of Monetary Economics}, 27\penalty0 (1):\penalty0
+  129--147, 1991.
+\newblock \doi{10.1016/0304-3932(91)90007-B}.
+
+\bibitem{niepelt2004}
+Dirk Niepelt.
+\newblock The fiscal myth of the price level.
+\newblock \emph{Quarterly Journal of Economics}, 119\penalty0 (1):\penalty0
+  277--300, 2004.
+\newblock \doi{10.1162/003355304772839597}.
+
+\bibitem{nw2025}
+Thomas W.~L. Norman and Tim Willems.
+\newblock A game-theoretic foundation for the fiscal theory of the price level.
+\newblock CFM Discussion Paper CFM-DP2025-25, Centre for Macroeconomics, London
+  School of Economics, 2025.
+
+\bibitem{piergallini2026}
+Alessandro Piergallini.
+\newblock Fiscal dominance and global determinacy.
+\newblock arXiv:2610.32963, October 2026.
+\newblock \doi{10.48550/arXiv.2610.32963}.
+
+\bibitem{sgu2000}
+Stephanie Schmitt-Groh{\'e} and Mart{\'i}n Uribe.
+\newblock Price level determinacy and monetary policy under a balanced-budget
+  requirement.
+\newblock \emph{Journal of Monetary Economics}, 45\penalty0 (1):\penalty0
+  211--246, 2000.
+
+\bibitem{sgu2007}
+Stephanie Schmitt-Groh{\'e} and Mart{\'i}n Uribe.
+\newblock Optimal simple and implementable monetary and fiscal rules.
+\newblock \emph{Journal of Monetary Economics}, 54\penalty0 (6):\penalty0
+  1702--1725, 2007.
+
+\bibitem{sims1994}
+Christopher~A. Sims.
+\newblock A simple model for study of the determination of the price level and
+  the interaction of monetary and fiscal policy.
+\newblock \emph{Economic Theory}, 4\penalty0 (3):\penalty0 381--399, 1994.
+\newblock \doi{10.1007/BF01215378}.
+
+\bibitem{sims2011}
+Christopher~A. Sims.
+\newblock Stepping on a rake: The role of fiscal policy in the inflation of the
+  1970s.
+\newblock \emph{European Economic Review}, 55\penalty0 (1):\penalty0 48--56,
+  2011.
+\newblock \doi{10.1016/j.euroecorev.2010.11.010}.
+
+\bibitem{werning2011}
+Ivan Werning.
+\newblock Managing a liquidity trap: Monetary and fiscal policy.
+\newblock NBER Working Paper 17344, National Bureau of Economic Research,
+  August 2011.
+
+\bibitem{woodford1994}
+Michael Woodford.
+\newblock Monetary policy and price level determinacy in a cash-in-advance
+  economy.
+\newblock \emph{Economic Theory}, 4\penalty0 (3):\penalty0 345--380, 1994.
+\newblock \doi{10.1007/BF01215377}.
+
+\bibitem{woodford1995}
+Michael Woodford.
+\newblock Price-level determinacy without control of a monetary aggregate.
+\newblock \emph{Carnegie-Rochester Conference Series on Public Policy},
+  43:\penalty0 1--46, 1995.
+
+\bibitem{woodford2003}
+Michael Woodford.
+\newblock \emph{Interest and Prices: Foundations of a Theory of Monetary
+  Policy}.
+\newblock Princeton University Press, Princeton, NJ, 2003.
+\newblock ISBN 0-691-01049-8.
+
+\bibitem{yun1996}
+Tack Yun.
+\newblock Nominal price rigidity, money supply endogeneity, and business
+  cycles.
+\newblock \emph{Journal of Monetary Economics}, 37\penalty0 (2):\penalty0
+  345--370, 1996.
+
+\end{thebibliography}
+
+\appendix
+\section{Numerical methods and code}\label{app:code}
+
+The repository \url{https://github.com/tatashbar/fiscal-theory-sticky-price-game} contains the paper, the programs and the saved outputs; the file \texttt{outputs/README.md} lists the command and the output file behind each number. All computations use Python with NumPy at $\beta=0.99$, $\theta=0.75$, $\eta=6$, debt of market value 60 and $\tb=1$. Price paths are computed by damped fixed-point iteration on resets, truncated at several hundred periods with a steady-state tail, to tolerances of $10^{-10}$ or better; with convex labor cost only solves whose error is below tolerance are reported.
+\begin{itemize}[leftmargin=*]
+\item \texttt{minboom.py}: Theorem~\ref{thm:M} and Table~\ref{tab:peg}. \texttt{cbbound.py}: the bound of Theorem~\ref{thm:MCB}. \texttt{zlbscan.py}, \texttt{zlbpolicy.py}: zero-rate episodes and Table~\ref{tab:frontier}. \texttt{lamZ.py}: the period-$T$ price as a function of the anchor.
+\item \texttt{ratehike.py}: Table~\ref{tab:hikeA}. \texttt{hikeboom.py}, \texttt{hikefront.py}: Propositions~\ref{prop:H} and~\ref{prop:HE}.
+\item \texttt{longdebt.py}, \texttt{ldfront.py}: long-debt continuations. \texttt{ldbound2.py}, \texttt{ldbound3.py}: $R_{LP}$. \texttt{ldhike.py}: hike paths $H(n,K)$ and Table~\ref{tab:long}.
+\item \texttt{ldsig.py}, \texttt{sigsearch.py}: CRRA utility, Table~\ref{tab:crra}. \texttt{lcurv.py}, \texttt{lcscan.py}: convex labor cost, Table~\ref{tab:convex}. \texttt{welfare.py}: Table~\ref{tab:welfare}.
+\end{itemize}
+
+\end{document}

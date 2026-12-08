@@ -1,0 +1,47 @@
+$ python ldsig.py 0.01 0 0.5 0 76
+  n=0 K=76 R=103.311 err=7e-12
+BEST d=0.01 omega=0.0 sigma=0.5: R=103.311 n=0 K=76 boom=103.31 slump=1 err=7e-12
+
+$ python ldsig.py 0.01 0 1 0 76
+  n=0 K=76 R=103.328 err=8e-12
+BEST d=0.01 omega=0.0 sigma=1.0: R=103.328 n=0 K=76 boom=103.33 slump=1 err=8e-12
+
+$ python ldsig.py 0.01 0 2 0 76
+  n=0 K=76 R=103.337 err=8e-12
+BEST d=0.01 omega=0.0 sigma=2.0: R=103.337 n=0 K=76 boom=103.34 slump=1 err=8e-12
+
+$ python ldsig.py 0.01 0 5 0 76
+  n=0 K=76 R=103.343 err=9e-12
+BEST d=0.01 omega=0.0 sigma=5.0: R=103.343 n=0 K=76 boom=103.34 slump=1 err=9e-12
+
+$ python ldsig.py 0.01 0.95 0.5 22 70
+  n=22 K=70 R=70.0692 err=7e-12
+BEST d=0.01 omega=0.95 sigma=0.5: R=70.0692 n=22 K=70 boom=70.069 slump=1 err=7e-12
+
+$ python ldsig.py 0.01 0.95 1 22 70
+  n=22 K=70 R=70.0806 err=8e-12
+BEST d=0.01 omega=0.95 sigma=1.0: R=70.0806 n=22 K=70 boom=70.081 slump=1 err=8e-12
+
+$ python ldsig.py 0.01 0.95 2 22 70
+  n=22 K=70 R=70.0867 err=9e-12
+BEST d=0.01 omega=0.95 sigma=2.0: R=70.0867 n=22 K=70 boom=70.087 slump=1 err=9e-12
+
+$ python ldsig.py 0.01 0.95 5 22 70
+  n=22 K=70 R=70.0904 err=9e-12
+BEST d=0.01 omega=0.95 sigma=5.0: R=70.0904 n=22 K=70 boom=70.09 slump=1 err=9e-12
+
+$ python ldsig.py 0.01 0.99 0.5 44 47
+  n=44 K=47 R=42.0695 err=8e-12
+BEST d=0.01 omega=0.99 sigma=0.5: R=42.0695 n=44 K=47 boom=42.07 slump=1 err=8e-12
+
+$ python ldsig.py 0.01 0.99 1 44 47
+  n=44 K=47 R=42.0702 err=8e-12
+BEST d=0.01 omega=0.99 sigma=1.0: R=42.0702 n=44 K=47 boom=42.07 slump=1 err=8e-12
+
+$ python ldsig.py 0.01 0.99 2 44 47
+  n=44 K=47 R=42.0706 err=8e-12
+BEST d=0.01 omega=0.99 sigma=2.0: R=42.0706 n=44 K=47 boom=42.071 slump=1 err=8e-12
+
+$ python ldsig.py 0.01 0.99 5 44 47
+  n=44 K=47 R=42.0708 err=8e-12
+BEST d=0.01 omega=0.99 sigma=5.0: R=42.0708 n=44 K=47 boom=42.071 slump=1 err=8e-12

@@ -1,0 +1,2 @@
+$ python zlbpolicy.py
+d=0.1 bound=7.058 peg=7.355 zlb-episode M=7.117 (K=36, c_t=7.117, err=5e-13) ratio zlb/bound=1.008 peg/zlb=1.033

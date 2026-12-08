@@ -1,0 +1,21 @@
+$ python hikefront.py 0.01 1.0
+  K=62 M=103.73 err=6e-12
+  K=64 M=103.6 err=6e-12
+  K=66 M=103.51 err=6e-12
+  K=68 M=103.44 err=5e-12
+  K=70 M=103.39 err=6e-12
+  K=72 M=103.36 err=7e-12
+  K=74 M=103.34 err=9e-12
+  K=76 M=103.33 err=9e-12
+RESULT d=0.01 Pi'=1.0 bound=102.48 frontier M=103.33 K=76 ratio=1.0083
+
+$ python hikefront.py 0.01 1.01
+  K=62 M=104.14 err=5e-12
+  K=64 M=103.84 err=5e-12
+  K=66 M=103.61 err=4e-12
+  K=68 M=103.45 err=5e-12
+  K=70 M=103.34 err=8e-12
+  K=72 M=103.28 err=5e-12
+  K=74 M=103.25 err=7e-12
+  K=76 M=104.75 err=9e-12
+RESULT d=0.01 Pi'=1.01 bound=102.48 frontier M=103.25 K=74 ratio=1.0076

@@ -1,0 +1,2 @@
+$ python lcscan.py 0.01 0 1 1 0 0
+d=0.01 om=0.0 sig=1.0 phi=1.0 n=0 K=0: R=396.94 boom=85.5 slump=4.643 maxDelta=524 err=1e-10

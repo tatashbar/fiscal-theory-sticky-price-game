@@ -1,0 +1,10 @@
+$ python minboom.py
+Pibar=1.05922 a=0.1747 predicted exponent 1/(1-a)=1.2116
+d=0.5 lam_max=1.652 minboom=1.171 sigmaA_boom=1.18 ratio=1.007807 sigma2_minboom=1.08
+d=0.1 lam_max=1.36 minboom=6.943 sigmaA_boom=6.957 ratio=1.001953 sigma2_minboom=2.64 local exponent 1.106
+d=0.05 lam_max=1.198 minboom=15.76 sigmaA_boom=15.77 ratio=1.000993 sigma2_minboom=3.97 local exponent 1.182
+d=0.01 lam_max=0.8664 minboom=109 sigmaA_boom=109 ratio=1.000201 sigma2_minboom=10.4 local exponent 1.201
+d=0.001 lam_max=0.5342 minboom=1767 sigmaA_boom=1767 ratio=1.000020 sigma2_minboom=42 local exponent 1.210
+d=0.0001 lam_max=0.3283 minboom=2.876e+04 sigmaA_boom=2.876e+04 ratio=1.000002 sigma2_minboom=170 local exponent 1.211
+d=1e-05 lam_max=0.2016 minboom=4.682e+05 sigmaA_boom=4.682e+05 ratio=1.000000 sigma2_minboom=684 local exponent 1.212
+d=1e-06 lam_max=0.1239 minboom=7.622e+06 sigmaA_boom=7.622e+06 ratio=1.000000 sigma2_minboom=2.76e+03 local exponent 1.212

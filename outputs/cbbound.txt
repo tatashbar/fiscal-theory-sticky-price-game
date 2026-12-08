@@ -1,0 +1,8 @@
+$ python cbbound.py
+1+a=1.1747  1/(1-a)=1.2116
+d=0.1 b=600 lowerbound M=7.058 peg M=7.355 ratio=1.042 sigma2: 2.66 vs 2.71
+d=0.01 b=6e+03 lowerbound M=102.5 peg M=115.4 ratio=1.126 sigma2: 10.1 vs 10.7 exps lb 1.162 peg 1.196
+d=0.001 b=6e+04 lowerbound M=1528 peg M=1872 ratio=1.225 sigma2: 39.1 vs 43.3 exps lb 1.173 peg 1.210
+d=0.0001 b=6e+05 lowerbound M=2.283e+04 peg M=3.046e+04 ratio=1.334 sigma2: 151 vs 175 exps lb 1.175 peg 1.211
+d=1e-05 b=6e+06 lowerbound M=3.414e+05 peg M=4.959e+05 ratio=1.453 sigma2: 584 vs 704 exps lb 1.175 peg 1.212
+d=1e-06 b=6e+07 lowerbound M=5.104e+06 peg M=8.074e+06 ratio=1.582 sigma2: 2.26e+03 vs 2.84e+03 exps lb 1.175 peg 1.212

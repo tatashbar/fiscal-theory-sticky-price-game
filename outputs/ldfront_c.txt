@@ -1,0 +1,23 @@
+$ python ldfront.py 0.001 0.95 100,103,106,109,112,115,118,121,124,127,130,133,136,139,142,145,148,151,154,157,160 1.0
+  K=100 delta=1.0 R=1902.8 max m=1903 min m=1 err=8e-12
+  K=103 delta=1.0 R=1897.8 max m=1898 min m=1 err=8e-12
+  K=106 delta=1.0 R=1894 max m=1894 min m=1 err=8e-12
+  K=109 delta=1.0 R=1891.4 max m=1891 min m=1 err=8e-12
+  K=112 delta=1.0 R=1889.8 max m=1890 min m=1 err=7e-12
+  K=115 delta=1.0 R=1889 max m=1889 min m=1 err=9e-12
+  K=118 delta=1.0 R=1888.7 max m=1889 min m=1 err=8e-12
+  K=121 delta=1.0 R=1901.4 max m=1901 min m=1 err=9e-12
+  K=124 delta=1.0 R=1913 max m=1913 min m=1 err=8e-12
+  K=127 delta=1.0 R=1917.5 max m=1917 min m=1 err=8e-12
+  K=130 delta=1.0 R=1919.1 max m=1919 min m=1 err=8e-12
+  K=133 delta=1.0 R=1919.7 max m=1920 min m=1 err=1e-11
+  K=136 delta=1.0 R=1919.9 max m=1920 min m=1 err=6e-12
+  K=139 delta=1.0 R=1919.9 max m=1920 min m=1 err=6e-12
+  K=142 delta=1.0 R=1919.8 max m=1920 min m=1 err=7e-12
+  K=145 delta=1.0 R=1919.8 max m=1920 min m=1 err=7e-12
+  K=148 delta=1.0 R=1919.7 max m=1920 min m=1 err=8e-12
+  K=151 delta=1.0 R=1919.6 max m=1920 min m=1 err=8e-12
+  K=154 delta=1.0 R=1919.5 max m=1920 min m=1 err=9e-12
+  K=157 delta=1.0 R=1919.4 max m=1919 min m=1 err=1e-11
+  K=160 delta=1.0 R=1919.3 max m=1919 min m=1 err=5e-12
+BEST d=0.001 omega=0.95: R=1888.7 K=118 delta=1.0 U=1889 L=1

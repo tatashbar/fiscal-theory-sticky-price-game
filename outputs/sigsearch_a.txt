@@ -1,0 +1,5 @@
+$ python sigsearch.py 0.01 0 0.5 0 76
+BEST d=0.01 omega=0.0 sigma=0.5: R=103.311 n=0 K=76  (evaluated 15)
+
+$ python sigsearch.py 0.01 0 5 0 76
+BEST d=0.01 omega=0.0 sigma=5.0: R=103.343 n=0 K=76  (evaluated 15)
