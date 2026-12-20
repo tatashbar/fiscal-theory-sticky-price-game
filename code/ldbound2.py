@@ -1,7 +1,7 @@
 # Sharper lower bound (Theorem L-LB): the LP over m with the climb limit m_{k+1} <= (Pibar/beta) m_k.
 # Coefficients c_k = tau - F_k/(d Pibar^k) are an upper bound on tau - F_k/P_{t+k} (P_{t+k} <= Pibar^k d).
 # For coefficients that change sign once (negative, then positive), the LP optimum over
-# {m_0 = 1, L <= m_k <= U, m_{k+1} <= rho m_k} is: m_k = L until a switch j, then climb at rho to U.
+# {m_0 = 1, L <= m_k <= U, m_{k+1} <= rho m_k} is: m_k = L until a switch j, then climb at rho to U. (integer switch dates only; see ldbound3.py)
 import numpy as np, math
 beta,theta,eta,tau=0.99,0.75,6.0,1.0
 Pibar=theta**(-1/(eta-1)); rho=Pibar/beta; H=2500; k=np.arange(H).astype(float)

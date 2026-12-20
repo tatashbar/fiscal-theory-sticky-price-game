@@ -1,12 +1,12 @@
 # Selecting the Fiscal Theory in a Sticky-Price Game: Re-Anchoring, Off-Path Booms and the Price of Nominal Debt
 
-Tohid Atashbar. Version v1.1, 8 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version v1.2, 19 December 2026. Not yet peer reviewed.
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.24960508 (all versions). Version 1.1: https://doi.org/10.5281/zenodo.24962064 . Version 1.0: https://doi.org/10.5281/zenodo.24960509 .
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24960508 (all versions). Version 1.2: DOI_V12_PENDING . Version 1.1: https://doi.org/10.5281/zenodo.24962064 . Version 1.0: https://doi.org/10.5281/zenodo.24960509 .
 
 ## What this is
 
-A paper (`paper/ftpl_sticky_game.pdf`, 28 pages, with its LaTeX source), the programs behind its numbers
+A paper (`paper/ftpl_sticky_game.pdf`, 29 pages, with its LaTeX source), the programs behind its numbers
 (`code/`) and their saved outputs (`outputs/`).
 
 The companion paper "An Invariant Price Range for the Nonlinear Calvo Model",
@@ -80,11 +80,24 @@ needs a consumption range of about 100 to 1 under log utility.
   lowers the rate off the path can select there is not studied.
 - The selection runs on off-path continuations with very large booms. A reader who rejects such continuations
   is left with Theorem 2.
-- Proposition 9 (reduction of long debt to one-period debt) is a proof sketch that rests on two computed
-  inputs. The factor 0.8 percent, every table, the results under convex labor cost and the utility losses are
+- Proposition 9 (long debt and the one-period bound): part (i), that in the limit of deep deflations the
+  lower bound with long debt lies between 0.9998 times and one times the one-period bound at the effective
+  debt (the upper side holds at every depth), is proved given one computed input; parts (ii) to (iv) are a
+  proof sketch that rests on two computed inputs. The factor 0.8 percent, every table, the results under convex labor cost and the utility losses are
   computed, not proved. Conjecture 1 is open.
 - The numbers use one quarterly calibration. Which continuation minimizes the utility loss with long debt is
   open.
+
+## Changes in version 1.2
+
+At the request of the moderators of Hexagon, Proposition 9(i) was revised. Version 1.1 stated that the
+linear-programming lower bound for long debt equals, in the limit of deep deflations, the one-period bound at
+the effective debt B*. Its proof covered only paths whose first increase is a full step; a path with a partial
+first increase, which Proposition 8 admits, lowers the bound in the limit by about 0.013 percent at omega = 0.99 and 0.0017 percent at omega = 0.95.
+Part (i) now proves a two-sided bound: the long-debt bound is at most the one-period bound at B*, and in the
+limit of deep deflations at least 0.9998 times it. The band in part (iii) widens from [1.0083, 1.0084] to
+[1.0083, 1.0086], and part (iv) gives its factor as between 0.9997 and 1.0001. The abstract, the introduction
+and the last section were changed to match. No table and no other number changes.
 
 ## Changes in version 1.1
 

@@ -1,4 +1,4 @@
-# R_LP with L = 1 (the minimizer in every case computed; the referee's exact LP agrees). Vectorized over the switch date j.
+# R_LP with L = 1 (the minimizer in every case computed). Searches integer switch dates only: a partial first increase lowers R_LP at omega = 0.99 from 625.661 to 625.607 (d = 0.001) and from 146530.49 to 146530.25 (d = 1e-5); no entry of Table 4 changes.
 import numpy as np, math, sys
 beta,theta,eta,tau=0.99,0.75,6.0,1.0
 Pibar=theta**(-1/(eta-1)); rho=Pibar/beta

@@ -20,8 +20,8 @@ for CRRA utility with curvature 2, and `err` the residual of the fixed point.
 | `hikefront.txt` | `hikefront.py 0.01 Π'`, two values of `Π'` | Proposition 7: the best zero-rate episode when the on-path peg is higher. |
 | `longdebt.txt` | `longdebt.py 0.01 0.001` | Long debt: zero-rate episodes without a hike phase, next to a first lower bound. See the note below. |
 | `ldfront.txt`, `ldfront_a.txt` to `ldfront_h.txt` | `ldfront.py d omega K-list delta-list` | Long debt: the bill of an episode of length `K` that cuts to zero at once (the column "Episode" of Table 4). `K = 0` is the peg. |
-| `ldbound2.txt` | `ldbound2.py 0.01` | The bound `R_LP` of Proposition 8 from a first program. See the note below. |
-| `ldbound3.txt` | `ldbound3.py omega d-list`, four values of `omega` | The bound `R_LP` of Proposition 8 (the numbers in Table 4). |
+| `ldbound2.txt` | `ldbound2.py 0.01` | The bound `R_LP` of Proposition 8 from a first program. See the note below. Searches integer switch dates only. The exact linear program differs only at omega = 0.99, d = 0.001, where a path whose first increase is partial gives 625.6 instead of 625.7. |
+| `ldbound3.txt` | `ldbound3.py omega d-list`, four values of `omega` | The bound `R_LP` of Proposition 8 (the numbers in Table 4). Searches integer switch dates only. The exact linear program differs only at omega = 0.99: 625.607 instead of 625.661 at d = 0.001, and 146530.25 instead of 146530.49 at d = 1e-5. No entry of Table 4 changes. |
 | `ldhike_a.txt` to `ldhike_k.txt` | `ldhike.py d omega n-list rate-list K-list` | Theorem 8 and Table 4: hike paths `H(n,K)`, a hike of `n` periods followed by a zero-rate episode of length `K`. |
 | `ldsig.txt`, `sigsearch_a.txt` to `sigsearch_c.txt` | `ldsig.py d omega sigma n K`, `sigsearch.py d omega sigma n K` | Proposition 10 and Table 5: CRRA utility; the bill at four curvatures, and a local search over `(n, K)`. |
 | `lcurv.txt`, `lcscan_a.txt` to `lcscan_e.txt` | `lcurv.py`, `lcscan.py d omega sigma phi n-list K-list` | Convex labor cost, Table 6: range, boom, slump and peak dispersion (`maxDelta`). Only solves with `err` below tolerance are reported in the paper. |
